@@ -135,7 +135,7 @@ export function LandingPage() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
                       House Signature
                     </p>
-                    <p className="font-['Cormorant_Garamond'] text-lg font-bold text-[#14241E]">
+                    <p className="font-['Pinyon_Script'] text-2xl font-normal text-[#14241E]">
                       Hyderabadi Dum Biryani
                     </p>
                     <p className="text-xs font-bold text-emerald-700">₹360</p>
@@ -150,7 +150,7 @@ export function LandingPage() {
                       className="h-36 w-full rounded-xl object-cover"
                     />
                     <div className="p-2.5 flex items-center justify-between">
-                      <span className="font-['Cormorant_Garamond'] text-base font-bold text-[#14241E]">
+                      <span className="font-['Pinyon_Script'] text-2xl font-normal text-[#14241E]">
                         Paneer Tikka
                       </span>
                       <span className="text-xs font-bold text-emerald-700">₹260</span>

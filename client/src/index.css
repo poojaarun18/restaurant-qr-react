@@ -19,9 +19,10 @@
   h1,
   h2,
   h3 {
-    font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
+    font-family: 'Pinyon Script', Georgia, cursive;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.18;
   }
 
   button,

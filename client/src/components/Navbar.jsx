@@ -46,7 +46,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
           <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <BrandLogo size={42} />
             <div className="leading-tight">
-              <span className="block font-['Cormorant_Garamond'] text-xl font-bold tracking-tight text-[#14241E] group-hover:text-emerald-700 transition-colors">
+              <span className="block font-['Pinyon_Script'] text-3xl leading-none font-normal tracking-normal text-[#14241E] group-hover:text-emerald-700 transition-colors">
                 Saffron &amp; Ember
               </span>
               {subtitle && (
