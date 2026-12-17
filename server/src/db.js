@@ -6,10 +6,14 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const defaultDbPath = path.resolve(__dirname, '../data/restaurant.db');
-const configuredPath = process.env.DB_PATH
-  ? path.resolve(__dirname, '../', process.env.DB_PATH)
-  : defaultDbPath;
+const defaultDbPath = process.env.VERCEL
+  ? '/tmp/restaurant.db'
+  : path.resolve(__dirname, '../data/restaurant.db');
+const configuredPath = process.env.VERCEL
+  ? '/tmp/restaurant.db'
+  : process.env.DB_PATH
+    ? path.resolve(__dirname, '../', process.env.DB_PATH)
+    : defaultDbPath;
 
 fs.mkdirSync(path.dirname(configuredPath), { recursive: true });
 
