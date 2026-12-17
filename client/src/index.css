@@ -19,10 +19,10 @@
   h1,
   h2,
   h3 {
-    font-family: 'Pinyon Script', Georgia, cursive;
+    font-family: 'Black Ops One', Impact, system-ui, sans-serif;
     font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 1.18;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
   }
 
   button,
