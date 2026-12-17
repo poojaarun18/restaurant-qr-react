@@ -3,8 +3,6 @@
   "buildCommand": "npm --prefix client install && npm --prefix server install --omit=optional && npm --prefix client run build",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/api", "destination": "/api/index.mjs" },
-    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api|assets|images|.*\\..*).*)", "destination": "/index.html" }
   ]
 }
