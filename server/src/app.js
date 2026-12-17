@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
@@ -37,6 +38,15 @@ app.use('/api/orders', orderLimiter, ordersRoutes);
 app.use('/api/kitchen', kitchenRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/contracts', contractsRoutes);
+
+// Serve built React frontend in production / Vercel Express fallback
+const clientDistDir = path.resolve(__dirname, '../../client/dist');
+if (process.env.VERCEL && fs.existsSync(clientDistDir)) {
+  app.use(express.static(clientDistDir));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(clientDistDir, 'index.html'));
+  });
+}
 
 app.use((err, _req, res, _next) => {
   console.error('[Server Error]', err);
