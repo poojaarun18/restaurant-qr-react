@@ -8,13 +8,15 @@
     "start": "node src/index.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
-    "better-sqlite3": "^11.7.0",
+    "@supabase/supabase-js": "^2.89.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.6.1",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "qrcode": "^1.5.4",
     "restaurant-qr-react": "file:.."
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.7.0"
   }
 }

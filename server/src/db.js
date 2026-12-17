@@ -1,7 +1,13 @@
-import Database from 'better-sqlite3';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+let Database = null;
+try {
+  Database = (await import('better-sqlite3')).default;
+} catch {
+  Database = null;
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,13 +21,16 @@ const configuredPath = process.env.VERCEL
     ? path.resolve(__dirname, '../', process.env.DB_PATH)
     : defaultDbPath;
 
-fs.mkdirSync(path.dirname(configuredPath), { recursive: true });
-
-export const db = new Database(configuredPath);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+export let db = null;
+if (Database) {
+  fs.mkdirSync(path.dirname(configuredPath), { recursive: true });
+  db = new Database(configuredPath);
+  db.pragma('journal_mode = WAL');
+  db.pragma('foreign_keys = ON');
+}
 
 export function initDatabase() {
+  if (!db) return;
   db.exec(`
     CREATE TABLE IF NOT EXISTS tables (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
