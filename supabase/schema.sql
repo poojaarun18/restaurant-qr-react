@@ -79,6 +79,7 @@ INSERT INTO public.categories (name) VALUES
   ('Starters & Tandoor'),
   ('Main Course & Curries'),
   ('Biryani & Breads'),
+  ('South Indian & Dosa Specials'),
   ('Mocktails & Beverages'),
   ('Indian & Classic Desserts')
 ON CONFLICT (name) DO NOTHING;
@@ -92,30 +93,52 @@ FROM (
     ('Starters & Tandoor', 'Spicy Chicken 65', 310, '/images/tandoori-wings.jpg', FALSE, TRUE),
     ('Starters & Tandoor', 'Crispy Masala Fries', 150, '/images/masala-fries.jpg', TRUE, TRUE),
     ('Starters & Tandoor', 'Amritsari Fish Tikka', 350, '/images/fish-fingers.jpg', FALSE, TRUE),
+    ('Starters & Tandoor', 'Hara Bhara Kabab', 210, '/images/hara-bhara-kabab.jpg', TRUE, TRUE),
+    ('Starters & Tandoor', 'Tandoori Malai Broccoli', 240, '/images/malai-broccoli.jpg', TRUE, TRUE),
+    ('Starters & Tandoor', 'Chicken Reshmi Kabab', 330, '/images/chicken-kabab.jpg', FALSE, TRUE),
 
     -- Main Course & Curries
     ('Main Course & Curries', 'Paneer Butter Masala', 290, '/images/paneer-butter-masala.jpg', TRUE, TRUE),
     ('Main Course & Curries', 'Murgh Makhani (Butter Chicken)', 360, '/images/butter-chicken.jpg', FALSE, TRUE),
     ('Main Course & Curries', 'Dal Makhani', 240, '/images/dal-makhani.jpg', TRUE, TRUE),
     ('Main Course & Curries', 'Kashmiri Mutton Rogan Josh', 440, '/images/mutton-rogan-josh.jpg', FALSE, TRUE),
+    ('Main Course & Curries', 'Kadai Paneer', 280, '/images/kadai-paneer.jpg', TRUE, TRUE),
+    ('Main Course & Curries', 'Palak Paneer', 270, '/images/palak-paneer.jpg', TRUE, TRUE),
+    ('Main Course & Curries', 'Goan Prawn Curry', 450, '/images/prawn-curry.jpg', FALSE, TRUE),
 
     -- Biryani & Breads
     ('Biryani & Breads', 'Hyderabadi Chicken Dum Biryani', 360, '/images/chicken-biryani.jpg', FALSE, TRUE),
     ('Biryani & Breads', 'Veg Dum Handi Biryani', 280, '/images/veg-biryani.jpg', TRUE, TRUE),
     ('Biryani & Breads', 'Butter Garlic Naan (2 Pcs)', 95, '/images/garlic-naan.jpg', TRUE, TRUE),
     ('Biryani & Breads', 'Cheese Kulcha & Tandoori Roti', 140, '/images/tandoori-pizza.jpg', TRUE, TRUE),
+    ('Biryani & Breads', 'Lucknowi Mutton Dum Biryani', 450, '/images/mutton-biryani.jpg', FALSE, TRUE),
+    ('Biryani & Breads', 'Paneer Tikka Biryani', 320, '/images/paneer-biryani.jpg', TRUE, TRUE),
+    ('Biryani & Breads', 'Laccha Paratha (2 Pcs)', 90, '/images/laccha-paratha.jpg', TRUE, TRUE),
+
+    -- South Indian & Dosa Specials
+    ('South Indian & Dosa Specials', 'Mysore Masala Dosa', 160, '/images/masala-dosa.jpg', TRUE, TRUE),
+    ('South Indian & Dosa Specials', 'Ghee Roast Plain Dosa', 130, '/images/ghee-dosa.jpg', TRUE, TRUE),
+    ('South Indian & Dosa Specials', 'Idli Vada Sambar Combo', 110, '/images/idli-vada.jpg', TRUE, TRUE),
+    ('South Indian & Dosa Specials', 'Rava Onion Uttapam', 150, '/images/uttapam.jpg', TRUE, TRUE),
+    ('South Indian & Dosa Specials', 'Chettinad Chicken Pepper Fry', 340, '/images/chettinad-chicken.jpg', FALSE, TRUE),
 
     -- Mocktails & Beverages
     ('Mocktails & Beverages', 'Kesar Mango Lassi', 120, '/images/mango-lassi.jpg', TRUE, TRUE),
     ('Mocktails & Beverages', 'Pudina Nimbu Shikanji', 110, '/images/mint-mojito.jpg', TRUE, TRUE),
     ('Mocktails & Beverages', 'Adrak Masala Chai', 60, '/images/masala-chai.jpg', TRUE, TRUE),
     ('Mocktails & Beverages', 'South Indian Filter Cold Coffee', 140, '/images/cold-brew.jpg', TRUE, TRUE),
+    ('Mocktails & Beverages', 'Royal Rose Falooda', 150, '/images/rose-falooda.jpg', TRUE, TRUE),
+    ('Mocktails & Beverages', 'Kokum Jeera Cooler', 110, '/images/kokum-cooler.jpg', TRUE, TRUE),
+    ('Mocktails & Beverages', 'Fresh Watermelon Juice', 120, '/images/watermelon-juice.jpg', TRUE, TRUE),
 
     -- Indian & Classic Desserts
     ('Indian & Classic Desserts', 'Hot Gulab Jamun (2 Pcs)', 110, '/images/gulab-jamun.jpg', TRUE, TRUE),
     ('Indian & Classic Desserts', 'Kesar Pista Rasmalai', 150, '/images/rasmalai.jpg', TRUE, TRUE),
     ('Indian & Classic Desserts', 'Warm Chocolate Walnut Brownie', 190, '/images/sizzling-brownie.jpg', TRUE, TRUE),
-    ('Indian & Classic Desserts', 'Royal Shahi Tukda', 180, '/images/tiramisu.jpg', TRUE, TRUE)
+    ('Indian & Classic Desserts', 'Royal Shahi Tukda', 180, '/images/tiramisu.jpg', TRUE, TRUE),
+    ('Indian & Classic Desserts', 'Matka Malai Kulfi', 130, '/images/matka-kulfi.jpg', TRUE, TRUE),
+    ('Indian & Classic Desserts', 'Gajar Ka Halwa', 160, '/images/gajar-halwa.jpg', TRUE, TRUE),
+    ('Indian & Classic Desserts', 'Moong Dal Halwa', 170, '/images/moong-halwa.jpg', TRUE, TRUE)
 ) AS v(category_name, name, price, image_url, is_veg, is_available)
 JOIN public.categories c ON c.name = v.category_name
 WHERE NOT EXISTS (

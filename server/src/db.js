@@ -119,6 +119,7 @@ function seedDatabase() {
         'Starters & Tandoor',
         'Main Course & Curries',
         'Biryani & Breads',
+        'South Indian & Dosa Specials',
         'Mocktails & Beverages',
         'Indian & Classic Desserts',
       ];
@@ -129,37 +130,59 @@ function seedDatabase() {
         categoryIds[name] = result.lastInsertRowid;
       }
 
-      // Authentic Indian Restaurant Menu (Prices in INR)
+      // Authentic Indian Restaurant Menu — 40 Dishes (Prices in INR)
       const items = [
-        // Starters & Tandoor (4)
+        // Starters & Tandoor (7)
         ['Starters & Tandoor', 'Tandoori Paneer Tikka', 260, '/images/paneer-tikka.jpg', 1, 1],
         ['Starters & Tandoor', 'Spicy Chicken 65', 310, '/images/tandoori-wings.jpg', 0, 1],
         ['Starters & Tandoor', 'Crispy Masala Fries', 150, '/images/masala-fries.jpg', 1, 1],
         ['Starters & Tandoor', 'Amritsari Fish Tikka', 350, '/images/fish-fingers.jpg', 0, 1],
+        ['Starters & Tandoor', 'Hara Bhara Kabab', 210, '/images/hara-bhara-kabab.jpg', 1, 1],
+        ['Starters & Tandoor', 'Tandoori Malai Broccoli', 240, '/images/malai-broccoli.jpg', 1, 1],
+        ['Starters & Tandoor', 'Chicken Reshmi Kabab', 330, '/images/chicken-kabab.jpg', 0, 1],
 
-        // Main Course & Curries (4)
+        // Main Course & Curries (7)
         ['Main Course & Curries', 'Paneer Butter Masala', 290, '/images/paneer-butter-masala.jpg', 1, 1],
         ['Main Course & Curries', 'Murgh Makhani (Butter Chicken)', 360, '/images/butter-chicken.jpg', 0, 1],
         ['Main Course & Curries', 'Dal Makhani', 240, '/images/dal-makhani.jpg', 1, 1],
         ['Main Course & Curries', 'Kashmiri Mutton Rogan Josh', 440, '/images/mutton-rogan-josh.jpg', 0, 1],
+        ['Main Course & Curries', 'Kadai Paneer', 280, '/images/kadai-paneer.jpg', 1, 1],
+        ['Main Course & Curries', 'Palak Paneer', 270, '/images/palak-paneer.jpg', 1, 1],
+        ['Main Course & Curries', 'Goan Prawn Curry', 450, '/images/prawn-curry.jpg', 0, 1],
 
-        // Biryani & Breads (4)
+        // Biryani & Breads (7)
         ['Biryani & Breads', 'Hyderabadi Chicken Dum Biryani', 360, '/images/chicken-biryani.jpg', 0, 1],
         ['Biryani & Breads', 'Veg Dum Handi Biryani', 280, '/images/veg-biryani.jpg', 1, 1],
         ['Biryani & Breads', 'Butter Garlic Naan (2 Pcs)', 95, '/images/garlic-naan.jpg', 1, 1],
         ['Biryani & Breads', 'Cheese Kulcha & Tandoori Roti', 140, '/images/tandoori-pizza.jpg', 1, 1],
+        ['Biryani & Breads', 'Lucknowi Mutton Dum Biryani', 450, '/images/mutton-biryani.jpg', 0, 1],
+        ['Biryani & Breads', 'Paneer Tikka Biryani', 320, '/images/paneer-biryani.jpg', 1, 1],
+        ['Biryani & Breads', 'Laccha Paratha (2 Pcs)', 90, '/images/laccha-paratha.jpg', 1, 1],
 
-        // Mocktails & Beverages (4)
+        // South Indian & Dosa Specials (5)
+        ['South Indian & Dosa Specials', 'Mysore Masala Dosa', 160, '/images/masala-dosa.jpg', 1, 1],
+        ['South Indian & Dosa Specials', 'Ghee Roast Plain Dosa', 130, '/images/ghee-dosa.jpg', 1, 1],
+        ['South Indian & Dosa Specials', 'Idli Vada Sambar Combo', 110, '/images/idli-vada.jpg', 1, 1],
+        ['South Indian & Dosa Specials', 'Rava Onion Uttapam', 150, '/images/uttapam.jpg', 1, 1],
+        ['South Indian & Dosa Specials', 'Chettinad Chicken Pepper Fry', 340, '/images/chettinad-chicken.jpg', 0, 1],
+
+        // Mocktails & Beverages (7)
         ['Mocktails & Beverages', 'Kesar Mango Lassi', 120, '/images/mango-lassi.jpg', 1, 1],
         ['Mocktails & Beverages', 'Pudina Nimbu Shikanji', 110, '/images/mint-mojito.jpg', 1, 1],
         ['Mocktails & Beverages', 'Adrak Masala Chai', 60, '/images/masala-chai.jpg', 1, 1],
         ['Mocktails & Beverages', 'South Indian Filter Cold Coffee', 140, '/images/cold-brew.jpg', 1, 1],
+        ['Mocktails & Beverages', 'Royal Rose Falooda', 150, '/images/rose-falooda.jpg', 1, 1],
+        ['Mocktails & Beverages', 'Kokum Jeera Cooler', 110, '/images/kokum-cooler.jpg', 1, 1],
+        ['Mocktails & Beverages', 'Fresh Watermelon Juice', 120, '/images/watermelon-juice.jpg', 1, 1],
 
-        // Indian & Classic Desserts (4)
+        // Indian & Classic Desserts (7)
         ['Indian & Classic Desserts', 'Hot Gulab Jamun (2 Pcs)', 110, '/images/gulab-jamun.jpg', 1, 1],
         ['Indian & Classic Desserts', 'Kesar Pista Rasmalai', 150, '/images/rasmalai.jpg', 1, 1],
         ['Indian & Classic Desserts', 'Warm Chocolate Walnut Brownie', 190, '/images/sizzling-brownie.jpg', 1, 1],
         ['Indian & Classic Desserts', 'Royal Shahi Tukda', 180, '/images/tiramisu.jpg', 1, 1],
+        ['Indian & Classic Desserts', 'Matka Malai Kulfi', 130, '/images/matka-kulfi.jpg', 1, 1],
+        ['Indian & Classic Desserts', 'Gajar Ka Halwa', 160, '/images/gajar-halwa.jpg', 1, 1],
+        ['Indian & Classic Desserts', 'Moong Dal Halwa', 170, '/images/moong-halwa.jpg', 1, 1],
       ];
 
       for (const [catName, name, price, imageUrl, isVeg, isAvailable] of items) {
