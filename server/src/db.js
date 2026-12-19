@@ -116,6 +116,7 @@ function seedDatabase() {
 
     const seedCatalog = db.transaction(() => {
       const categories = [
+        'Chef Combos & Value Platters',
         'Starters & Tandoor',
         'Main Course & Curries',
         'Biryani & Breads',
@@ -130,8 +131,16 @@ function seedDatabase() {
         categoryIds[name] = result.lastInsertRowid;
       }
 
-      // Authentic Indian Restaurant Menu — 40 Dishes (Prices in INR)
+      // Authentic Indian Restaurant Menu — 46 Dishes & Combos (Prices in INR)
       const items = [
+        // Chef Combos & Value Platters (6)
+        ['Chef Combos & Value Platters', 'Royal Dum Biryani Feast Combo', 540, '/images/chicken-biryani.jpg', 0, 1],
+        ['Chef Combos & Value Platters', 'Pure Veg Tandoor & Curry Platter', 680, '/images/paneer-butter-masala.jpg', 1, 1],
+        ['Chef Combos & Value Platters', 'South Indian Dosa & Filter Coffee Combo', 380, '/images/masala-dosa.jpg', 1, 1],
+        ['Chef Combos & Value Platters', 'Butter Chicken & Garlic Naan Family Combo', 620, '/images/butter-chicken.jpg', 0, 1],
+        ['Chef Combos & Value Platters', 'Paneer Tikka & Dal Makhani Thali', 490, '/images/paneer-tikka.jpg', 1, 1],
+        ['Chef Combos & Value Platters', 'Grand Non-Veg Kebab & Biryani Platter', 790, '/images/mutton-biryani.jpg', 0, 1],
+
         // Starters & Tandoor (7)
         ['Starters & Tandoor', 'Tandoori Paneer Tikka', 260, '/images/paneer-tikka.jpg', 1, 1],
         ['Starters & Tandoor', 'Spicy Chicken 65', 310, '/images/tandoori-wings.jpg', 0, 1],
@@ -191,5 +200,32 @@ function seedDatabase() {
     });
 
     seedCatalog();
+  }
+
+  // Ensure Chef Combos & Value Platters are seeded even on existing databases
+  const comboCat = db
+    .prepare('SELECT id FROM categories WHERE name = ?')
+    .get('Chef Combos & Value Platters');
+  if (!comboCat) {
+    const insertComboCat = db.prepare('INSERT INTO categories (name) VALUES (?)');
+    const insertComboItem = db.prepare(`
+      INSERT INTO menu_items (category_id, name, price, image_url, is_veg, is_available)
+      VALUES (?, ?, ?, ?, ?, 1)
+    `);
+    const addCombosTx = db.transaction(() => {
+      const catId = insertComboCat.run('Chef Combos & Value Platters').lastInsertRowid;
+      const combos = [
+        ['Royal Dum Biryani Feast Combo', 540, '/images/chicken-biryani.jpg', 0],
+        ['Pure Veg Tandoor & Curry Platter', 680, '/images/paneer-butter-masala.jpg', 1],
+        ['South Indian Dosa & Filter Coffee Combo', 380, '/images/masala-dosa.jpg', 1],
+        ['Butter Chicken & Garlic Naan Family Combo', 620, '/images/butter-chicken.jpg', 0],
+        ['Paneer Tikka & Dal Makhani Thali', 490, '/images/paneer-tikka.jpg', 1],
+        ['Grand Non-Veg Kebab & Biryani Platter', 790, '/images/mutton-biryani.jpg', 0],
+      ];
+      for (const [name, price, imageUrl, isVeg] of combos) {
+        insertComboItem.run(catId, name, price, imageUrl, isVeg);
+      }
+    });
+    addCombosTx();
   }
 }

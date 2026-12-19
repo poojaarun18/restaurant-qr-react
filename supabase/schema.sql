@@ -76,6 +76,7 @@ SELECT g FROM generate_series(1, 10) AS g
 ON CONFLICT (table_number) DO NOTHING;
 
 INSERT INTO public.categories (name) VALUES
+  ('Chef Combos & Value Platters'),
   ('Starters & Tandoor'),
   ('Main Course & Curries'),
   ('Biryani & Breads'),
@@ -88,6 +89,14 @@ INSERT INTO public.menu_items (category_id, name, price, image_url, is_veg, is_a
 SELECT c.id, v.name, v.price, v.image_url, v.is_veg, v.is_available
 FROM (
   VALUES
+    -- Chef Combos & Value Platters
+    ('Chef Combos & Value Platters', 'Royal Dum Biryani Feast Combo', 540, '/images/chicken-biryani.jpg', FALSE, TRUE),
+    ('Chef Combos & Value Platters', 'Pure Veg Tandoor & Curry Platter', 680, '/images/paneer-butter-masala.jpg', TRUE, TRUE),
+    ('Chef Combos & Value Platters', 'South Indian Dosa & Filter Coffee Combo', 380, '/images/masala-dosa.jpg', TRUE, TRUE),
+    ('Chef Combos & Value Platters', 'Butter Chicken & Garlic Naan Family Combo', 620, '/images/butter-chicken.jpg', FALSE, TRUE),
+    ('Chef Combos & Value Platters', 'Paneer Tikka & Dal Makhani Thali', 490, '/images/paneer-tikka.jpg', TRUE, TRUE),
+    ('Chef Combos & Value Platters', 'Grand Non-Veg Kebab & Biryani Platter', 790, '/images/mutton-biryani.jpg', FALSE, TRUE),
+
     -- Starters & Tandoor
     ('Starters & Tandoor', 'Tandoori Paneer Tikka', 260, '/images/paneer-tikka.jpg', TRUE, TRUE),
     ('Starters & Tandoor', 'Spicy Chicken 65', 310, '/images/tandoori-wings.jpg', FALSE, TRUE),
