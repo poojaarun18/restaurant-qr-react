@@ -204,10 +204,10 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
             <div className="flex items-center gap-2">
               <Link
                 to="/admin"
-                className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-emerald-400/50 hover:text-emerald-300 transition-all"
+                className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 sm:px-3 py-2 text-xs font-semibold text-stone-700 hover:border-emerald-600/50 hover:text-emerald-700 transition-all"
                 title="Admin Glass Console"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 Admin
               </Link>
               <Link
@@ -274,6 +274,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
             { to: '/cost-calculator', label: 'Cost Split' },
             { to: '/reviews', label: 'Reviews' },
             { to: '/contact', label: 'Contact' },
+            { to: '/admin', label: 'Admin' },
           ].map((item) => (
             <Link
               key={item.to}

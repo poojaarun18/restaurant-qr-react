@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { LandingPage } from './pages/LandingPage';
@@ -83,16 +83,16 @@ function GlobalScroll3D() {
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
       );
 
       elements.forEach((el, idx) => {
         if (!el.classList.contains('scroll-3d-item')) {
           el.classList.add('scroll-3d-item');
-          el.style.transitionDelay = `${Math.min((idx % 6) * 55, 275)}ms`;
+          el.style.transitionDelay = `${Math.min((idx % 6) * 45, 225)}ms`;
         }
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
+        if (rect.top < window.innerHeight + 120) {
           el.classList.add('is-visible');
         } else {
           observer.observe(el);
@@ -118,6 +118,14 @@ function GlobalScroll3D() {
   return null;
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -125,6 +133,7 @@ export default function App() {
         <GlobalClickRipple />
         <GlobalScroll3D />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/about" element={<AboutPage />} />
