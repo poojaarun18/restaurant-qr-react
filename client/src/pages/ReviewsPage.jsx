@@ -2,37 +2,7 @@ import { useEffect, useState } from 'react';
 import { Star, MessageSquareQuote, Send, Trash2, Sparkles } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 
-const STORAGE_KEY = 'saffron_ember_reviews_v1';
-
-const INITIAL_REVIEWS = [
-  {
-    id: 1,
-    name: 'Aarav Sharma',
-    rating: 5,
-    dish: 'Hyderabadi Chicken Dum Biryani',
-    comment:
-      'Incredible aroma and perfectly balanced spices. Scanning the table QR and tracking our order live made dinner effortless.',
-    date: '2 days ago',
-  },
-  {
-    id: 2,
-    name: 'Priya Nair',
-    rating: 5,
-    dish: 'Tandoori Paneer Tikka & Kesar Mango Lassi',
-    comment:
-      'Loved the smoky tandoor flavor and the pure veg options. Everything arrived hot at Table 4!',
-    date: '5 days ago',
-  },
-  {
-    id: 3,
-    name: 'Rohan Mehta',
-    rating: 5,
-    dish: 'Murgh Makhani & Butter Garlic Naan',
-    comment:
-      'Best butter chicken in town. Being able to add a "less spicy" note directly on the order was super convenient.',
-    date: '1 week ago',
-  },
-];
+const STORAGE_KEY = 'saffron_ember_reviews_v2';
 
 function deduplicateReviews(list) {
   const seen = new Set();
@@ -51,13 +21,13 @@ function deduplicateReviews(list) {
 
 function loadReviews() {
   try {
+    localStorage.removeItem('saffron_ember_reviews_v1');
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_REVIEWS;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_REVIEWS;
-    return deduplicateReviews(parsed);
+    return Array.isArray(parsed) ? deduplicateReviews(parsed) : [];
   } catch {
-    return INITIAL_REVIEWS;
+    return [];
   }
 }
 
@@ -116,6 +86,16 @@ export function ReviewsPage() {
     setReviews((prev) => prev.filter((r) => r.id !== id));
   }
 
+  function handleClearAll() {
+    setReviews([]);
+    localStorage.removeItem(STORAGE_KEY);
+  }
+
+  const avgRating =
+    reviews.length > 0
+      ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length).toFixed(1)
+      : '0.0';
+
   return (
     <div className="min-h-screen pb-16 text-[#14241E]">
       <Navbar subtitle="Guest Reviews & Viewers" />
@@ -131,15 +111,29 @@ export function ReviewsPage() {
               What Our Guests Say
             </h1>
             <p className="mt-1 text-sm text-stone-600">
-              Showing {reviews.length} verified unique {reviews.length === 1 ? 'review' : 'reviews'}{' '}
-              • Rated 4.9 / 5 across 1,200+ diners.
+              {reviews.length === 0
+                ? 'No reviews yet — be the first guest to share your feedback.'
+                : `Showing ${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'} • Average ${avgRating} / 5`}
             </p>
           </div>
-          <div className="flex items-center gap-1.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <Star key={n} className="h-4 w-4 text-amber-500 fill-amber-500" />
-            ))}
-            <span className="ml-1.5 text-sm font-extrabold text-[#14241E]">4.9</span>
+
+          <div className="flex items-center gap-3">
+            {reviews.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClearAll}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Clear All
+              </button>
+            )}
+            <div className="flex items-center gap-1.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <Star key={n} className="h-4 w-4 text-amber-500 fill-amber-500" />
+              ))}
+              <span className="ml-1.5 text-sm font-extrabold text-[#14241E]">{avgRating}</span>
+            </div>
           </div>
         </div>
 
@@ -222,21 +216,29 @@ export function ReviewsPage() {
           </form>
 
           <div className="lg:col-span-2 space-y-4">
-            {reviews.map((rev) => (
-              <article key={rev.id} className="glass-card p-5 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#14241E]">{rev.name}</h3>
-                    <p className="text-xs font-semibold text-amber-700">{rev.dish}</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: rev.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 text-amber-500 fill-amber-500" />
-                      ))}
+            {reviews.length === 0 ? (
+              <div className="glass-panel p-12 text-center space-y-2">
+                <MessageSquareQuote className="mx-auto h-10 w-10 text-stone-400" />
+                <h3 className="text-xl font-bold text-[#14241E]">No Reviews Yet</h3>
+                <p className="text-sm text-stone-500">
+                  All reviews have been removed. Use the form on the left to post a new review.
+                </p>
+              </div>
+            ) : (
+              reviews.map((rev) => (
+                <article key={rev.id} className="glass-card p-5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-lg font-bold text-[#14241E]">{rev.name}</h3>
+                      <p className="text-xs font-semibold text-amber-700">{rev.dish}</p>
                     </div>
-                    <span className="text-xs text-stone-500">{rev.date}</span>
-                    {rev.id > 3 && (
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: rev.rating }).map((_, idx) => (
+                          <Star key={idx} className="h-4 w-4 text-amber-500 fill-amber-500" />
+                        ))}
+                      </div>
+                      <span className="text-xs text-stone-500">{rev.date}</span>
                       <button
                         type="button"
                         onClick={() => handleDelete(rev.id)}
@@ -245,12 +247,12 @@ export function ReviewsPage() {
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
-                    )}
+                    </div>
                   </div>
-                </div>
-                <p className="text-sm leading-relaxed text-stone-600">{rev.comment}</p>
-              </article>
-            ))}
+                  <p className="text-sm leading-relaxed text-stone-600">{rev.comment}</p>
+                </article>
+              ))
+            )}
           </div>
         </div>
       </main>
