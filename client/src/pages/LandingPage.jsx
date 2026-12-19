@@ -13,11 +13,48 @@ import {
   Star,
   Calculator,
   Briefcase,
+  Flame,
+  Leaf,
+  Award,
+  Coffee,
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { Navbar } from '../components/Navbar';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { formatCurrency } from '../utils/format';
+
+const CATEGORY_HIGHLIGHTS = [
+  { name: 'Starters & Tandoor', starting: '₹150', tag: 'Smoky & Crisp', icon: Flame },
+  { name: 'Main Course & Curries', starting: '₹240', tag: 'Rich Gravies', icon: UtensilsCrossed },
+  { name: 'Biryani & Breads', starting: '₹90', tag: 'Slow Dum Cooked', icon: Award },
+  { name: 'South Indian & Dosa', starting: '₹110', tag: 'Ghee Roast', icon: Leaf },
+  { name: 'Mocktails & Beverages', starting: '₹60', tag: 'Fresh & Chilled', icon: Coffee },
+  { name: 'Indian & Classic Desserts', starting: '₹110', tag: 'Warm & Sweet', icon: Sparkles },
+];
+
+const CHEF_COMBOS = [
+  {
+    title: 'Royal Dum Biryani Feast',
+    description: 'Hyderabadi Chicken Dum Biryani + Butter Garlic Naan + Kesar Mango Lassi.',
+    price: 540,
+    image: '/images/chicken-biryani.jpg',
+    badge: 'Most Popular',
+  },
+  {
+    title: 'Pure Veg Tandoor & Curry Platter',
+    description: 'Tandoori Paneer Tikka + Dal Makhani + 2 Butter Garlic Naan + Hot Gulab Jamun.',
+    price: 680,
+    image: '/images/paneer-butter-masala.jpg',
+    badge: 'Pure Veg',
+  },
+  {
+    title: 'South Indian Dosa & Filter Coffee',
+    description: 'Mysore Masala Dosa + Idli Vada Sambar Combo + South Indian Filter Cold Coffee.',
+    price: 380,
+    image: '/images/masala-dosa.jpg',
+    badge: 'Chef Special',
+  },
+];
 
 export function LandingPage() {
   const [featuredItems, setFeaturedItems] = useState([]);
@@ -71,8 +108,8 @@ export function LandingPage() {
 
               <p className="max-w-lg text-sm leading-relaxed text-stone-600 sm:text-base">
                 Welcome to <strong className="text-[#14241E]">Saffron &amp; Ember</strong>. Savor
-                charcoal-roasted tandoor delicacies, slow-simmered curries, and aromatic Hyderabadi
-                dum biryani—crafted fresh to order at your table.
+                charcoal-roasted tandoor delicacies, slow-simmered curries, crisp South Indian
+                dosas, and aromatic Hyderabadi dum biryani—crafted fresh to order at your table.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -224,6 +261,143 @@ export function LandingPage() {
           </Tilt3DCard>
         </section>
 
+        {/* Explore 6 Culinary Categories */}
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                40 Authentic Dishes
+              </p>
+              <h2 className="text-3xl font-bold text-[#14241E]">Explore Our Kitchen</h2>
+            </div>
+            <Link
+              to="/tables"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+            >
+              View Full Menu <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {CATEGORY_HIGHLIGHTS.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <Link
+                  key={cat.name}
+                  to={`/menu?table=${savedTable}`}
+                  className="glass-card p-4 flex flex-col justify-between gap-3 hover:border-emerald-700/50 transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="text-[11px] font-extrabold text-emerald-700">
+                      From {cat.starting}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#14241E]">{cat.name}</h3>
+                    <p className="mt-0.5 text-[11px] text-stone-500">{cat.tag}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Chef's Story & Culinary Craft */}
+        <section className="glass-panel p-7 sm:p-10 grid gap-8 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <img
+              src="/images/kadai-paneer.jpg"
+              alt="Kadai Paneer"
+              className="h-44 w-full rounded-2xl object-cover border border-stone-200 shadow-md"
+            />
+            <img
+              src="/images/rasmalai.jpg"
+              alt="Kesar Pista Rasmalai"
+              className="h-44 w-full rounded-2xl object-cover border border-stone-200 shadow-md mt-5"
+            />
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              Our Culinary Philosophy
+            </p>
+            <h2 className="text-3xl font-bold text-[#14241E] sm:text-4xl">
+              Stone-Ground Spices &amp; Charcoal Tandoor Craft
+            </h2>
+            <p className="text-sm leading-relaxed text-stone-600">
+              Every morning at 6:00 AM, our chefs roast whole spices from Kerala, Kashmir, and
+              Guntur, simmer rich tomato-cashew gravies for four hours, and fire up our clay
+              tandoor ovens. Whether you are dining at Table 1 or hosting an 800-guest banquet,
+              quality never compromises.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
+                <p className="font-bold text-[#14241E]">Separate Veg Kitchen</p>
+                <p className="text-stone-500 mt-0.5">Dedicated utensils &amp; prep</p>
+              </div>
+              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
+                <p className="font-bold text-[#14241E]">Zero Artificial Colors</p>
+                <p className="text-stone-500 mt-0.5">Pure Kashmiri saffron &amp; herbs</p>
+              </div>
+              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
+                <p className="font-bold text-[#14241E]">Live Kitchen Updates</p>
+                <p className="text-stone-500 mt-0.5">Track every dish on your phone</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Chef Recommended Combos */}
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                Curated Meals
+              </p>
+              <h2 className="text-3xl font-bold text-[#14241E]">Today&apos;s Chef Combos</h2>
+            </div>
+            <Link
+              to="/cost-calculator"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+            >
+              Split Bill with Friends <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {CHEF_COMBOS.map((combo) => (
+              <Tilt3DCard key={combo.title} maxTilt={8} className="glass-card overflow-hidden">
+                <div className="relative h-44 w-full overflow-hidden bg-stone-100">
+                  <img
+                    src={combo.image}
+                    alt={combo.title}
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-stone-900/85 px-3 py-1 text-[11px] font-bold !text-amber-300 backdrop-blur-md">
+                    {combo.badge}
+                  </span>
+                  <span className="absolute bottom-3 right-3 rounded-xl bg-stone-900/85 px-3 py-1 text-sm font-extrabold !text-white backdrop-blur-md">
+                    {formatCurrency(combo.price)}
+                  </span>
+                </div>
+                <div className="p-5 space-y-3">
+                  <h3 className="text-lg font-bold text-[#14241E]">{combo.title}</h3>
+                  <p className="text-xs leading-relaxed text-stone-600">{combo.description}</p>
+                  <Link
+                    to={`/menu?table=${savedTable}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
+                  >
+                    Order Combo Now <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </Tilt3DCard>
+            ))}
+          </div>
+        </section>
+
         {/* Signature Dishes 3D Gallery */}
         {featuredItems.length > 0 && (
           <section className="space-y-5">
@@ -268,6 +442,37 @@ export function LandingPage() {
             </div>
           </section>
         )}
+
+        {/* Private Events & Catering CTA Banner */}
+        <section className="glass-panel p-7 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              Weddings • Corporate Summits • Private Banquets
+            </p>
+            <h2 className="text-2xl font-bold text-[#14241E] sm:text-3xl">
+              Planning a Celebration or Corporate Event?
+            </h2>
+            <p className="text-sm text-stone-600">
+              Choose from Silver (₹450/plate), Gold (₹680/plate), or Royal (₹950/plate) catering
+              packages with live tandoor &amp; dessert counters.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/place-contract"
+              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-700/25"
+            >
+              Place Event Contract
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/contracts"
+              className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#14241E] hover:bg-stone-50"
+            >
+              Watch Event Videos
+            </Link>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
