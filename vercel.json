@@ -3,6 +3,11 @@
   "framework": "vite",
   "buildCommand": "npm --prefix client install && npm --prefix server install --omit=optional && npm --prefix client run build",
   "outputDirectory": "client/dist",
+  "functions": {
+    "api/**/*.mjs": {
+      "includeFiles": "server/**"
+    }
+  },
   "rewrites": [
     { "source": "/((?!api|assets|images|.*\\..*).*)", "destination": "/index.html" }
   ]

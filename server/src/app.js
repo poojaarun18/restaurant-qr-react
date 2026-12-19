@@ -39,6 +39,10 @@ app.use('/api/kitchen', kitchenRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/contracts', contractsRoutes);
 
+app.use('/api/*', (_req, res) => {
+  res.status(404).json({ error: 'API route not found' });
+});
+
 // Serve built React frontend in production / Vercel Express fallback
 const clientDistDir = path.resolve(__dirname, '../../client/dist');
 if (process.env.VERCEL && fs.existsSync(clientDistDir)) {
