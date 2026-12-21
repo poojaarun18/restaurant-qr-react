@@ -40,7 +40,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
     tableNumber || Number(sessionStorage.getItem('restaurant_table_number')) || null;
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-stone-200/90 bg-white/85 backdrop-blur-xl shadow-sm">
+    <header className="no-print sticky top-0 z-40 border-b border-[#DFD4C4] bg-[#F5EFE6]/95 backdrop-blur-md shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 min-w-0">
           <Link to="/" className="flex items-center gap-3 shrink-0 group">

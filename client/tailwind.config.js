@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#FCFAFA',
-        charcoal: '#FFFFFF',
+        obsidian: '#F5EFE6',
+        charcoal: '#EDE4D6',
         ember: {
-          400: '#B91C1C',
-          500: '#7F1D1D',
-          600: '#6B1414',
-          700: '#450A0A',
+          400: '#D9A441',
+          500: '#6E1D1B',
+          600: '#5A1614',
+          700: '#2C1D14',
         },
       },
       keyframes: {
