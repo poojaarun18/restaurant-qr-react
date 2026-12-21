@@ -299,7 +299,7 @@ export function CostCalculatorPage() {
                     onClick={() => setServicePct(pct)}
                     className={`rounded-xl py-2 text-xs font-bold transition-all ${
                       servicePct === pct
-                        ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white'
+                        ? 'bg-emerald-700 text-white'
                         : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
                     }`}
                   >

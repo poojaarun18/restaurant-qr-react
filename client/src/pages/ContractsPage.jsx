@@ -110,7 +110,7 @@ function EventVideoReel({ contract }) {
           playing ? 'scale-110' : 'scale-100'
         }`}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/30" />
+      <div className="pointer-events-none absolute inset-0 bg-stone-900/35" />
 
       {/* Top badges */}
       <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
@@ -194,7 +194,7 @@ export function ContractsPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/place-contract"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-ember-500 to-amber-500 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-ember-500/25 hover:from-ember-600 hover:to-amber-600"
+              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800"
             >
               <Briefcase className="h-4 w-4" />
               Place Event Contract

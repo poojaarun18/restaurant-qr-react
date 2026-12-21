@@ -208,7 +208,7 @@ export function ReviewsPage() {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 py-3 text-sm font-bold text-white shadow-lg shadow-amber-700/25 hover:from-amber-600 hover:to-orange-700"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-600 py-3 text-sm font-bold text-white shadow-lg shadow-amber-700/25 hover:bg-amber-700"
             >
               <Send className="h-4 w-4" />
               Post Review

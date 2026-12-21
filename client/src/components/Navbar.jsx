@@ -77,7 +77,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -88,7 +88,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/about"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/about'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -99,7 +99,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/gallery"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/gallery'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -110,7 +110,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/reviews"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/reviews'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -121,7 +121,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/contracts"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/contracts' || location.pathname === '/place-contract'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -132,7 +132,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/cost-calculator"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/cost-calculator'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -143,7 +143,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/contact"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/contact'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -167,7 +167,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to={activeTable ? `/menu?table=${activeTable}` : '/menu?table=1'}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/menu'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -178,7 +178,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/tables"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/tables'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -189,7 +189,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/orders"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/orders' || location.pathname.startsWith('/order/')
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -212,7 +212,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
               </Link>
               <Link
                 to="/tables"
-                className="inline-flex items-center gap-1.5 rounded-xl border-b-[3px] border-amber-900/50 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-4 py-2 text-xs font-extrabold text-white shadow-lg shadow-amber-700/30 hover:from-amber-600 hover:to-orange-700 active:translate-y-[2px] active:border-b-0 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl border-b-[3px] border-amber-900/50 bg-amber-600 px-4 py-2 text-xs font-extrabold text-white shadow-lg shadow-amber-700/30 hover:bg-amber-700 active:translate-y-[2px] active:border-b-0 transition-all"
               >
                 Order
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -228,7 +228,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/kitchen"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/kitchen'
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -239,7 +239,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/admin"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname.startsWith('/admin')
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >

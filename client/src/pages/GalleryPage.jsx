@@ -54,7 +54,7 @@ export function GalleryPage() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-stone-900/25" />
                   <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
                     <span className="text-xs font-bold !text-white truncate">{item.name}</span>
                     <span className="shrink-0 rounded-lg bg-stone-900/85 px-2 py-0.5 text-xs font-extrabold !text-amber-300 border border-amber-300/40">

@@ -5,17 +5,17 @@ const NEXT_ACTION = {
   New: {
     nextStatus: 'Preparing',
     label: 'Start Preparing',
-    color: 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-amber-500/25',
+    color: 'bg-amber-600 hover:bg-amber-700 shadow-amber-500/25',
   },
   Preparing: {
     nextStatus: 'Ready',
     label: 'Mark Ready',
-    color: 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-emerald-500/25',
+    color: 'bg-emerald-700 hover:bg-emerald-800 shadow-emerald-500/25',
   },
   Ready: {
     nextStatus: 'Served',
     label: 'Mark Served',
-    color: 'bg-gradient-to-r from-ember-500 to-rose-500 hover:from-ember-600 hover:to-rose-600 shadow-ember-500/25',
+    color: 'bg-emerald-700 hover:bg-emerald-800 shadow-ember-500/25',
   },
   Served: null,
 };
@@ -35,7 +35,7 @@ export function OrderCard({ order, onStatusChange, updatingId, isHighlighted }) 
     >
       <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
         <div>
-          <span className="inline-block rounded-xl border border-amber-400/40 bg-gradient-to-r from-ember-500/25 to-amber-500/20 px-3 py-1 text-xl font-black tracking-tight text-amber-300 shadow-inner">
+          <span className="inline-block rounded-xl border border-amber-400/40 bg-amber-50 px-3 py-1 text-xl font-black tracking-tight text-amber-300 shadow-inner">
             TABLE {order.table_number}
           </span>
           <p className="mt-1.5 text-xs font-semibold text-zinc-400">

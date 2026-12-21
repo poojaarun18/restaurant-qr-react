@@ -261,7 +261,7 @@ function AdminContent() {
         rightSlot={
           <Link
             to="/admin/qr-codes"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/25 hover:from-ember-600 hover:to-amber-600 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800 transition-all"
           >
             <QrCode className="h-4 w-4" />
             QR Codes Sheet
@@ -327,7 +327,7 @@ function AdminContent() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-all ${
                   isActive
-                    ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-lg shadow-ember-500/25'
+                    ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
                     : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25 hover:text-white'
                 }`}
               >
@@ -451,7 +451,7 @@ function AdminContent() {
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="flex-1 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:from-ember-600 hover:to-amber-600 disabled:opacity-50"
+                      className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800 disabled:opacity-50"
                     >
                       {editingItemId ? 'Update Dish' : 'Add Dish'}
                     </button>
@@ -560,7 +560,7 @@ function AdminContent() {
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-white hover:from-ember-600 hover:to-amber-600"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
                   >
                     <Plus className="h-4 w-4" />
                     Add
@@ -646,7 +646,7 @@ function AdminContent() {
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-5 py-2.5 text-sm font-bold text-white hover:from-ember-600 hover:to-amber-600"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
                   >
                     <Plus className="h-4 w-4" />
                     Add Table

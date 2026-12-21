@@ -52,12 +52,12 @@ export function ProtectedRoute({ requiredRole = 'kitchen', children }) {
         {/* Ambient glow behind glass login card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-ember-500/25 via-amber-400/20 to-emerald-500/15 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-3xl"
         />
 
         <div className="glass-panel relative overflow-hidden p-7 sm:p-9">
           <div className="mb-6 flex items-center gap-3.5">
-            <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-amber-400/30 bg-gradient-to-br from-ember-500/25 to-amber-500/10 p-3 text-amber-300 shadow-inner">
+            <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-amber-400/30 bg-emerald-50 p-3 text-amber-300 shadow-inner">
               {isAdmin ? <ShieldCheck className="h-7 w-7" /> : <ChefHat className="h-7 w-7" />}
             </div>
             <div>
@@ -112,7 +112,7 @@ export function ProtectedRoute({ requiredRole = 'kitchen', children }) {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 py-3.5 text-sm font-bold text-white shadow-xl shadow-ember-500/25 hover:from-ember-600 hover:to-amber-600 transition-all disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3.5 text-sm font-bold text-white shadow-xl shadow-ember-500/25 hover:bg-emerald-800 transition-all disabled:opacity-60"
             >
               {submitting ? (
                 <>

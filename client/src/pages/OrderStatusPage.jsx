@@ -94,7 +94,7 @@ export function OrderStatusPage() {
           order?.table_number ? (
             <Link
               to={`/menu?table=${order.table_number}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-3 py-2 text-xs font-bold text-white hover:from-ember-600 hover:to-amber-600 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors"
             >
               <UtensilsCrossed className="h-3.5 w-3.5" />
               Order More

@@ -72,7 +72,7 @@ export function AboutPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/tables"
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-amber-700/25 hover:from-amber-600 hover:to-orange-700"
+                className="inline-flex items-center gap-2 rounded-2xl bg-amber-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-amber-700/25 hover:bg-amber-700"
               >
                 <UtensilsCrossed className="h-4 w-4" />
                 Order Now
@@ -203,7 +203,7 @@ export function AboutPage() {
           <div className="flex flex-wrap md:justify-end gap-3">
             <Link
               to="/place-contract"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 px-6 py-3.5 text-sm font-bold text-white shadow-lg"
+              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg"
             >
               Book Event Catering
               <ArrowRight className="h-4 w-4" />

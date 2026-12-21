@@ -33,7 +33,7 @@ export function MenuItemCard({
             e.currentTarget.src = '/images/default-dish.jpg';
           }}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-stone-900/25" />
 
         <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-900/80 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md">
           <span
@@ -77,7 +77,7 @@ export function MenuItemCard({
               type="button"
               disabled={!item.is_available}
               onClick={() => onAdd(item)}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 transition-all hover:from-ember-600 hover:to-amber-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 transition-all hover:bg-emerald-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
             >
               <Plus className="h-4 w-4" />
               {item.is_available ? 'Add to Order' : 'Unavailable'}

@@ -118,7 +118,7 @@ export function MenuPage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/menu?table=1"
-                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:from-ember-600 hover:to-amber-600 transition-colors"
+                className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800 transition-colors"
               >
                 Open Table 1 Menu
               </Link>
@@ -253,7 +253,7 @@ export function MenuPage() {
             type="button"
             data-testid="floating-cart-btn"
             onClick={() => setDrawerOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-amber-300/30 bg-gradient-to-r from-ember-500/95 to-amber-500/95 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:from-ember-600 hover:to-amber-600 transition-all active:scale-[0.99]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-300/30 bg-emerald-700 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:bg-emerald-800 transition-all active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/25 text-sm font-extrabold">

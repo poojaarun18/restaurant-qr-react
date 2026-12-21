@@ -9,11 +9,6 @@
     font-variant-numeric: tabular-nums;
     background-color: #fdfbf7;
     color: #14241e;
-    background-image:
-      radial-gradient(circle at 10% 8%, rgba(6, 95, 70, 0.07), transparent 38%),
-      radial-gradient(circle at 90% 14%, rgba(180, 83, 9, 0.08), transparent 36%),
-      radial-gradient(circle at 50% 92%, rgba(4, 120, 87, 0.06), transparent 40%);
-    background-attachment: fixed;
   }
 
   h1,
@@ -194,7 +189,7 @@
   border-radius: 9999px;
   pointer-events: none;
   z-index: 9999;
-  background: radial-gradient(circle, rgba(180, 83, 9, 0.28) 0%, rgba(4, 120, 87, 0.22) 55%, transparent 75%);
+  background: rgba(4, 120, 87, 0.16);
   border: 2px solid rgba(4, 120, 87, 0.85);
   animation: click-ripple-wave 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

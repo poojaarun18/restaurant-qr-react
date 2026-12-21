@@ -101,7 +101,7 @@ export function LandingPage() {
 
               <h1 className="text-4xl font-bold tracking-tight text-[#14241E] sm:text-5xl lg:text-6xl leading-[1.06]">
                 Royal Flavors,{' '}
-                <span className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-amber-700 bg-clip-text text-transparent">
+                <span className="text-emerald-700">
                   Served Fresh at Your Table.
                 </span>
               </h1>
@@ -116,7 +116,7 @@ export function LandingPage() {
                 <Link
                   to="/tables"
                   data-testid="hero-order-btn"
-                  className="inline-flex items-center gap-2.5 rounded-2xl border-b-4 border-amber-900/50 bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-8 py-4 text-base font-extrabold text-white shadow-[0_14px_30px_rgba(180,83,9,0.35)] hover:from-amber-600 hover:to-orange-700 active:translate-y-1 active:border-b-0 transition-all"
+                  className="inline-flex items-center gap-2.5 rounded-2xl border-b-4 border-amber-900/50 bg-amber-600 px-8 py-4 text-base font-extrabold text-white shadow-[0_14px_30px_rgba(180,83,9,0.35)] hover:bg-amber-700 active:translate-y-1 active:border-b-0 transition-all"
                 >
                   <UtensilsCrossed className="h-5 w-5" />
                   Order Now
@@ -125,7 +125,7 @@ export function LandingPage() {
 
                 <Link
                   to="/place-contract"
-                  className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-emerald-950/30 bg-gradient-to-r from-emerald-700 to-emerald-800 px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,78,59,0.25)] hover:from-emerald-800 hover:to-emerald-900 active:translate-y-1 active:border-b-0 transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-emerald-950/30 bg-emerald-700 px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,78,59,0.25)] hover:bg-emerald-800 active:translate-y-1 active:border-b-0 transition-all"
                 >
                   <Briefcase className="h-4 w-4 text-amber-300" />
                   Book Event Contract
@@ -460,7 +460,7 @@ export function LandingPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/place-contract"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-700/25"
+              className="inline-flex items-center gap-2 rounded-2xl bg-amber-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-700/25"
             >
               Place Event Contract
               <ArrowRight className="h-4 w-4" />

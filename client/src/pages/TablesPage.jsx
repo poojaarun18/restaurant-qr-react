@@ -75,7 +75,7 @@ export function TablesPage() {
           {savedTable && (
             <Link
               to={`/menu?table=${savedTable}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:from-ember-600 hover:to-amber-600"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800"
             >
               Open Table {savedTable} Menu
               <ArrowRight className="h-4 w-4" />
@@ -90,7 +90,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('choose')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'choose'
-                ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-lg shadow-ember-500/25'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -103,7 +103,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('available')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'available'
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/25'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-emerald-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -116,7 +116,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('ordered')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'ordered'
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25'
+                ? 'bg-amber-600 text-white shadow-lg shadow-amber-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -129,7 +129,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('contracts')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'contracts'
-                ? 'bg-gradient-to-r from-ember-500 to-amber-500 text-white shadow-lg shadow-ember-500/25'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -252,7 +252,7 @@ export function TablesPage() {
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/menu?table=${t.table_number}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-3 py-2 text-xs font-bold text-white"
+                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
                         >
                           Order More
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -281,7 +281,7 @@ export function TablesPage() {
                   <h2 className="text-lg font-extrabold text-white">Event Order Contracts</h2>
                   <Link
                     to="/place-contract"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-ember-500 to-amber-500 px-4 py-2 text-xs font-bold text-white"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Place Event Contract
