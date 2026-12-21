@@ -89,7 +89,7 @@ export function PlaceContractPage() {
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
         <section className="glass-panel p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
               <Sparkles className="h-3.5 w-3.5" />
               Banquet &amp; Catering Booking
             </p>
@@ -112,11 +112,11 @@ export function PlaceContractPage() {
         </section>
 
         {createdContract ? (
-          <section className="glass-panel p-8 space-y-6 border-emerald-400/40 bg-rose-500/10">
+          <section className="glass-panel p-8 space-y-6 border-red-900/30 bg-rose-500/10">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-10 w-10 text-emerald-400" />
+              <CheckCircle2 className="h-10 w-10 text-red-900" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-red-900">
                   Contract Submitted
                 </p>
                 <h2 className="text-2xl font-extrabold text-white">
@@ -144,7 +144,7 @@ export function PlaceContractPage() {
               </div>
               <div>
                 <p className="text-xs text-zinc-400">Total Contract Value</p>
-                <p className="text-lg font-extrabold text-amber-300">
+                <p className="text-lg font-extrabold text-amber-700">
                   {formatCurrency(createdContract.total_amount)}
                 </p>
               </div>
@@ -200,7 +200,7 @@ export function PlaceContractPage() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-extrabold text-white">{pkg.name}</span>
-                          <span className="text-sm font-extrabold text-amber-300">
+                          <span className="text-sm font-extrabold text-amber-700">
                             {formatCurrency(pkg.rate)}/plate
                           </span>
                         </div>
@@ -211,11 +211,11 @@ export function PlaceContractPage() {
                 </div>
               </div>
 
-              <div className="glass-panel p-5 space-y-2 border-amber-400/35 bg-ember-500/10">
-                <p className="text-xs font-semibold uppercase tracking-wider text-amber-200">
+              <div className="glass-panel p-5 space-y-2 border-amber-600/35 bg-ember-500/10">
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
                   Live Contract Estimate
                 </p>
-                <p className="text-3xl font-extrabold text-amber-300">
+                <p className="text-3xl font-extrabold text-amber-700">
                   {formatCurrency(estimatedTotal)}
                 </p>
                 <p className="text-xs text-zinc-300">
@@ -317,7 +317,7 @@ export function PlaceContractPage() {
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-zinc-400">
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-emerald-400" />
+                      <Users className="h-3.5 w-3.5 text-red-900" />
                       Expected Guests (min 10)
                     </span>
                   </label>

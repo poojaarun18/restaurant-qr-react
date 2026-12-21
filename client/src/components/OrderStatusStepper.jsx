@@ -46,9 +46,9 @@ export function OrderStatusStepper({ status }) {
               key={step.key}
               className={`relative flex items-start gap-3 rounded-2xl border p-4 backdrop-blur-lg transition-all sm:flex-col sm:items-center sm:text-center ${
                 isCurrent
-                  ? 'border-amber-400/60 bg-ember-500/20 shadow-lg shadow-ember-500/15'
+                  ? 'border-amber-600/35 bg-ember-500/20 shadow-lg shadow-ember-500/15'
                   : isCompleted
-                    ? 'border-emerald-400/40 bg-rose-500/15'
+                    ? 'border-red-900/30 bg-rose-500/15'
                     : 'border-white/10 bg-white/[0.03] opacity-60'
               }`}
             >
@@ -68,9 +68,9 @@ export function OrderStatusStepper({ status }) {
                 <p
                   className={`text-sm font-bold ${
                     isCurrent
-                      ? 'text-amber-300'
+                      ? 'text-amber-700'
                       : isCompleted
-                        ? 'text-emerald-300'
+                        ? 'text-red-900'
                         : 'text-zinc-400'
                   }`}
                 >

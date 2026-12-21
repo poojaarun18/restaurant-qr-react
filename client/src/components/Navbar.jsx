@@ -60,7 +60,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
           {tableNumber ? (
             <div
               data-testid="table-badge"
-              className="inline-flex items-center gap-1.5 rounded-full border border-ember-400/40 bg-ember-500/15 px-3 py-1 text-sm font-bold text-amber-300 shadow-sm backdrop-blur-md"
+              className="inline-flex items-center gap-1.5 rounded-full border border-ember-400/40 bg-ember-500/15 px-3 py-1 text-sm font-bold text-amber-700 shadow-sm backdrop-blur-md"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <UtensilsCrossed className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 sm:px-3 py-2 text-xs font-semibold text-stone-700 hover:border-emerald-600/50 hover:text-red-900 transition-all"
                 title="Admin Glass Console"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <ShieldCheck className="h-3.5 w-3.5 text-red-900" />
                 Admin
               </Link>
               <Link

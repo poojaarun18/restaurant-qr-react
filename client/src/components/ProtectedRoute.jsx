@@ -57,11 +57,11 @@ export function ProtectedRoute({ requiredRole = 'kitchen', children }) {
 
         <div className="glass-panel relative overflow-hidden p-7 sm:p-9">
           <div className="mb-6 flex items-center gap-3.5">
-            <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-amber-400/30 bg-rose-50 p-3 text-amber-300 shadow-inner">
+            <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-amber-600/35 bg-rose-50 p-3 text-amber-700 shadow-inner">
               {isAdmin ? <ShieldCheck className="h-7 w-7" /> : <ChefHat className="h-7 w-7" />}
             </div>
             <div>
-              <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300/90">
+              <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700/90">
                 <Sparkles className="h-3 w-3" />
                 Staff Access
               </div>
@@ -75,7 +75,7 @@ export function ProtectedRoute({ requiredRole = 'kitchen', children }) {
           </div>
 
           {role && !hasAccess && (
-            <div className="mb-4 rounded-xl border border-amber-400/40 bg-amber-500/15 p-3 text-xs text-amber-200">
+            <div className="mb-4 rounded-xl border border-amber-600/35 bg-amber-50 p-3 text-xs text-amber-700">
               Currently signed in as <strong>{role}</strong>. Please enter the{' '}
               <strong>{requiredRole}</strong> password to continue.
             </div>

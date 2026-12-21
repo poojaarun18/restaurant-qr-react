@@ -89,7 +89,7 @@ export function LandingPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-amber-500/15 blur-3xl"
+            className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-amber-50 blur-3xl"
           />
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -127,7 +127,7 @@ export function LandingPage() {
                   to="/place-contract"
                   className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-emerald-950/30 bg-red-900 px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,78,59,0.25)] hover:bg-red-950 active:translate-y-1 active:border-b-0 transition-all"
                 >
-                  <Briefcase className="h-4 w-4 text-amber-300" />
+                  <Briefcase className="h-4 w-4 text-amber-700" />
                   Book Event Contract
                 </Link>
               </div>
@@ -426,7 +426,7 @@ export function LandingPage() {
                         alt={item.name}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute bottom-3 right-3 rounded-xl border border-amber-300/40 bg-stone-900/85 px-3 py-1 text-sm font-extrabold !text-amber-300 backdrop-blur-md">
+                      <span className="absolute bottom-3 right-3 rounded-xl border border-amber-600/35 bg-stone-900/85 px-3 py-1 text-sm font-extrabold !text-amber-300 backdrop-blur-md">
                         {formatCurrency(item.price)}
                       </span>
                     </div>

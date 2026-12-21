@@ -41,7 +41,7 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5" />
+                <Clock className="h-5 w-5 shrink-0 text-red-900 mt-0.5" />
                 <div>
                   <p className="font-bold text-white">Opening Hours</p>
                   <p className="text-xs text-zinc-400">Monday – Sunday: 11:00 AM – 11:30 PM</p>
@@ -57,7 +57,7 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 shrink-0 text-amber-300 mt-0.5" />
+                <Mail className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" />
                 <div>
                   <p className="font-bold text-white">Email</p>
                   <p className="text-xs text-zinc-400">hello@saffronandember.in</p>
@@ -70,7 +70,7 @@ export function ContactPage() {
             <h2 className="text-lg font-bold text-white">Send a Message</h2>
 
             {sent && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-rose-500/15 p-3 text-xs font-semibold text-emerald-300">
+              <div className="flex items-center gap-2 rounded-xl border border-red-900/30 bg-rose-500/15 p-3 text-xs font-semibold text-red-900">
                 <CheckCircle2 className="h-4 w-4" />
                 Message received! Our hospitality team will contact you shortly.
               </div>

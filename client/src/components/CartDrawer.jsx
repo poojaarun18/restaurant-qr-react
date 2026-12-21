@@ -24,7 +24,7 @@ export function CartDrawer({ isOpen, onClose, tableNumber }) {
             <div>
               <h2 className="text-base font-bold text-white">Your Order</h2>
               {tableNumber && (
-                <p className="text-xs font-semibold text-amber-300">Table {tableNumber}</p>
+                <p className="text-xs font-semibold text-amber-700">Table {tableNumber}</p>
               )}
             </div>
           </div>
@@ -56,7 +56,7 @@ export function CartDrawer({ isOpen, onClose, tableNumber }) {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-bold text-white">{menuItem.name}</h3>
-                    <p className="text-xs font-semibold text-amber-300">
+                    <p className="text-xs font-semibold text-amber-700">
                       {formatCurrency(menuItem.price)} each
                     </p>
                   </div>
@@ -115,7 +115,7 @@ export function CartDrawer({ isOpen, onClose, tableNumber }) {
               <span className="text-zinc-400">
                 Subtotal ({totalCount} {totalCount === 1 ? 'item' : 'items'})
               </span>
-              <span className="text-lg font-extrabold text-amber-300">
+              <span className="text-lg font-extrabold text-amber-700">
                 {formatCurrency(estimatedSubtotal)}
               </span>
             </div>

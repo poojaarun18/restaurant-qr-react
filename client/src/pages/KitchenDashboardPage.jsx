@@ -12,20 +12,20 @@ const COLUMNS = [
   {
     status: 'New',
     title: 'New Orders',
-    headerClass: 'border-ember-400/40 text-amber-300',
+    headerClass: 'border-ember-400/40 text-amber-700',
     panelClass: 'border-ember-500/25 bg-ember-500/[0.04]',
   },
   {
     status: 'Preparing',
     title: 'Preparing',
-    headerClass: 'border-amber-400/40 text-amber-200',
-    panelClass: 'border-amber-500/20 bg-amber-500/[0.03]',
+    headerClass: 'border-amber-600/35 text-amber-700',
+    panelClass: 'border-amber-600/35 bg-amber-500/[0.03]',
   },
   {
     status: 'Ready',
     title: 'Ready to Serve',
-    headerClass: 'border-emerald-400/40 text-emerald-300',
-    panelClass: 'border-emerald-500/20 bg-rose-500/[0.03]',
+    headerClass: 'border-red-900/30 text-red-900',
+    panelClass: 'border-red-900/30 bg-rose-500/[0.03]',
   },
   {
     status: 'Served',
@@ -179,8 +179,8 @@ function KitchenBoard() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${
                 connectionMode === 'live'
-                  ? 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
-                  : 'border-amber-400/35 bg-amber-500/15 text-amber-300'
+                  ? 'border-red-900/30 bg-rose-500/15 text-red-900'
+                  : 'border-amber-600/35 bg-amber-50 text-amber-700'
               }`}
             >
               <Radio className="h-3 w-3" />
@@ -192,7 +192,7 @@ function KitchenBoard() {
               onClick={() => setSoundEnabled((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
                 soundEnabled
-                  ? 'border-amber-400/40 bg-ember-500/20 text-amber-300'
+                  ? 'border-amber-600/35 bg-ember-500/20 text-amber-700'
                   : 'border-white/15 bg-white/[0.05] text-zinc-400'
               }`}
               title="Toggle new order alert chime"

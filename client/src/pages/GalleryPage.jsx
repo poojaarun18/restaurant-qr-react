@@ -22,7 +22,7 @@ export function GalleryPage() {
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
         <div className="glass-panel p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
               <Camera className="h-4 w-4" />
               Visual Showcase
             </p>
@@ -57,7 +57,7 @@ export function GalleryPage() {
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-stone-900/25" />
                   <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
                     <span className="text-xs font-bold !text-white truncate">{item.name}</span>
-                    <span className="shrink-0 rounded-lg bg-stone-900/85 px-2 py-0.5 text-xs font-extrabold !text-amber-300 border border-amber-300/40">
+                    <span className="shrink-0 rounded-lg bg-stone-900/85 px-2 py-0.5 text-xs font-extrabold !text-amber-300 border border-amber-600/35">
                       {formatCurrency(item.price)}
                     </span>
                   </figcaption>

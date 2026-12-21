@@ -35,7 +35,7 @@ export function OrderCard({ order, onStatusChange, updatingId, isHighlighted }) 
     >
       <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
         <div>
-          <span className="inline-block rounded-xl border border-amber-400/40 bg-amber-50 px-3 py-1 text-xl font-black tracking-tight text-amber-300 shadow-inner">
+          <span className="inline-block rounded-xl border border-amber-600/35 bg-amber-50 px-3 py-1 text-xl font-black tracking-tight text-amber-700 shadow-inner">
             TABLE {order.table_number}
           </span>
           <p className="mt-1.5 text-xs font-semibold text-zinc-400">
@@ -62,14 +62,14 @@ export function OrderCard({ order, onStatusChange, updatingId, isHighlighted }) 
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-bold text-white">
-                <span className="mr-1.5 inline-block rounded bg-ember-500/25 px-1.5 py-0.5 font-mono text-xs text-amber-300">
+                <span className="mr-1.5 inline-block rounded bg-ember-500/25 px-1.5 py-0.5 font-mono text-xs text-amber-700">
                   {item.quantity}x
                 </span>
                 {item.name}
               </span>
             </div>
             {item.note && (
-              <p className="mt-1.5 rounded-lg border border-amber-400/25 bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-200">
+              <p className="mt-1.5 rounded-lg border border-amber-600/35 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
                 Note: {item.note}
               </p>
             )}
@@ -88,7 +88,7 @@ export function OrderCard({ order, onStatusChange, updatingId, isHighlighted }) 
           <ArrowRight className="h-4 w-4" />
         </button>
       ) : (
-        <div className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-rose-500/15 py-2 text-xs font-bold text-emerald-300">
+        <div className="flex items-center justify-center gap-1.5 rounded-xl border border-red-900/30 bg-rose-500/15 py-2 text-xs font-bold text-red-900">
           <CheckCircle2 className="h-4 w-4" />
           Served to Table {order.table_number}
         </div>

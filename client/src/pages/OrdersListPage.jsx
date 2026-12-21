@@ -143,10 +143,10 @@ export function OrdersListPage() {
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
-                    <Grid className="h-5 w-5 text-amber-300" />
+                    <Grid className="h-5 w-5 text-amber-700" />
                     Order Tables List
                   </h2>
-                  <Link to="/tables" className="text-xs font-bold text-amber-300 hover:underline">
+                  <Link to="/tables" className="text-xs font-bold text-amber-700 hover:underline">
                     Open Full Table Floor →
                   </Link>
                 </div>
@@ -175,7 +175,7 @@ export function OrdersListPage() {
                             >
                               <td className="px-4 py-3 font-extrabold text-white">
                                 <span className="inline-flex items-center gap-2">
-                                  <UtensilsCrossed className="h-4 w-4 text-amber-300" />
+                                  <UtensilsCrossed className="h-4 w-4 text-amber-700" />
                                   Table {t.table_number}
                                 </span>
                               </td>
@@ -183,8 +183,8 @@ export function OrdersListPage() {
                                 <span
                                   className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
                                     isOccupied
-                                      ? 'border-amber-400/40 bg-amber-500/20 text-amber-300'
-                                      : 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
+                                      ? 'border-amber-600/35 bg-amber-50 text-amber-700'
+                                      : 'border-red-900/30 bg-rose-500/15 text-red-900'
                                   }`}
                                 >
                                   {isOccupied ? 'Active Order' : 'Available'}
@@ -226,12 +226,12 @@ export function OrdersListPage() {
                 {selectedTable && (
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-base font-extrabold text-amber-300">
+                      <h3 className="text-base font-extrabold text-amber-700">
                         Orders for Table {selectedTable}
                       </h3>
                       <Link
                         to={`/menu?table=${selectedTable}`}
-                        className="text-xs font-bold text-amber-300 hover:underline"
+                        className="text-xs font-bold text-amber-700 hover:underline"
                       >
                         + Add Dishes to Table {selectedTable}
                       </Link>
@@ -248,14 +248,14 @@ export function OrdersListPage() {
                           <Link
                             key={order.id}
                             to={`/order/${order.id}`}
-                            className="glass-card flex flex-wrap items-center justify-between gap-4 p-4 hover:border-amber-400/50 transition-all"
+                            className="glass-card flex flex-wrap items-center justify-between gap-4 p-4 hover:border-amber-600/60 transition-all"
                           >
                             <div>
                               <div className="flex items-center gap-2.5">
-                                <span className="font-mono text-sm font-extrabold text-amber-300">
+                                <span className="font-mono text-sm font-extrabold text-amber-700">
                                   Order #{order.id}
                                 </span>
-                                <span className="rounded-full border border-amber-400/40 bg-ember-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-200">
+                                <span className="rounded-full border border-amber-600/35 bg-ember-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-700">
                                   {order.status}
                                 </span>
                               </div>
@@ -274,7 +274,7 @@ export function OrdersListPage() {
                               <span className="text-base font-extrabold text-white">
                                 {formatCurrency(order.total)}
                               </span>
-                              <ArrowRight className="h-4 w-4 text-amber-300" />
+                              <ArrowRight className="h-4 w-4 text-amber-700" />
                             </div>
                           </Link>
                         ))}
@@ -290,12 +290,12 @@ export function OrdersListPage() {
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
-                    <Briefcase className="h-5 w-5 text-emerald-400" />
+                    <Briefcase className="h-5 w-5 text-red-900" />
                     Contract Orders List
                   </h2>
                   <Link
                     to="/place-contract"
-                    className="text-xs font-bold text-amber-300 hover:underline"
+                    className="text-xs font-bold text-amber-700 hover:underline"
                   >
                     + New Event Contract
                   </Link>
@@ -331,7 +331,7 @@ export function OrdersListPage() {
                         <tbody className="divide-y divide-white/10">
                           {contracts.map((c) => (
                             <tr key={c.id} className="hover:bg-white/[0.03]">
-                              <td className="px-4 py-3 font-mono text-xs font-bold text-amber-300">
+                              <td className="px-4 py-3 font-mono text-xs font-bold text-amber-700">
                                 #{c.id}
                               </td>
                               <td className="px-4 py-3">
@@ -350,21 +350,21 @@ export function OrdersListPage() {
                               </td>
                               <td className="px-4 py-3 text-xs text-zinc-300">
                                 <span className="inline-flex items-center gap-1 font-semibold">
-                                  <Users className="h-3.5 w-3.5 text-emerald-400" />
+                                  <Users className="h-3.5 w-3.5 text-red-900" />
                                   {c.guests}
                                 </span>{' '}
                                 • {c.menu_package} ({formatCurrency(c.per_plate_rate)}/plate)
                               </td>
-                              <td className="px-4 py-3 font-extrabold text-amber-300">
+                              <td className="px-4 py-3 font-extrabold text-amber-700">
                                 {formatCurrency(c.total_amount)}
                               </td>
                               <td className="px-4 py-3">
                                 <span
                                   className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
                                     c.status === 'Completed'
-                                      ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
+                                      ? 'border-red-900/30 bg-rose-500/15 text-red-900'
                                       : c.status === 'Confirmed'
-                                        ? 'border-amber-400/40 bg-amber-500/15 text-amber-300'
+                                        ? 'border-amber-600/35 bg-amber-50 text-amber-700'
                                         : 'border-white/15 bg-white/10 text-zinc-200'
                                   }`}
                                 >

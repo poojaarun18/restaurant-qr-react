@@ -102,7 +102,7 @@ export function MenuPage() {
         <Navbar subtitle="Scan Table QR" />
         <main className="mx-auto flex max-w-lg flex-col items-center justify-center px-4 py-16 text-center">
           <div className="glass-panel w-full p-8">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/15 text-amber-300">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-600/35 bg-amber-50 text-amber-700">
               <QrCode className="h-8 w-8" />
             </div>
             <h1 className="mt-5 text-2xl font-extrabold text-white">
@@ -146,7 +146,7 @@ export function MenuPage() {
             onClick={() => setDrawerOpen(true)}
             className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-bold text-white backdrop-blur-md hover:border-ember-400/50 transition-colors"
           >
-            <ShoppingBag className="h-4 w-4 text-amber-300" />
+            <ShoppingBag className="h-4 w-4 text-amber-700" />
             <span>{totalCount}</span>
           </button>
         }
@@ -156,7 +156,7 @@ export function MenuPage() {
         {/* Table Welcome Glass Banner */}
         <div className="glass-panel flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700">
               <Sparkles className="h-3.5 w-3.5" />
               Seated at Table {tableNumber}
             </p>
@@ -188,7 +188,7 @@ export function MenuPage() {
             onClick={() => setVegOnly((prev) => !prev)}
             className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold backdrop-blur-md transition-all ${
               vegOnly
-                ? 'border-emerald-400/60 bg-rose-500/20 text-emerald-300 shadow-lg shadow-emerald-500/10'
+                ? 'border-red-900/30 bg-rose-500/20 text-red-900 shadow-lg shadow-emerald-500/10'
                 : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/20'
             }`}
           >
@@ -253,7 +253,7 @@ export function MenuPage() {
             type="button"
             data-testid="floating-cart-btn"
             onClick={() => setDrawerOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-amber-300/30 bg-red-900 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:bg-red-950 transition-all active:scale-[0.99]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-600/35 bg-red-900 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:bg-red-950 transition-all active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/25 text-sm font-extrabold">

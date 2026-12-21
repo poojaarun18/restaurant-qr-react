@@ -164,17 +164,17 @@ export function TablesPage() {
                         isCurrent
                           ? 'border-amber-400 bg-ember-500/20 shadow-lg shadow-ember-500/15'
                           : isOccupied
-                            ? 'border-amber-400/35 bg-amber-500/10 hover:border-amber-400/70'
-                            : 'hover:border-emerald-400/50 hover:bg-white/[0.08]'
+                            ? 'border-amber-600/35 bg-amber-50 hover:border-amber-600/35'
+                            : 'hover:border-red-900/60 hover:bg-white/[0.08]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <UtensilsCrossed className="h-5 w-5 text-amber-300" />
+                        <UtensilsCrossed className="h-5 w-5 text-amber-700" />
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase border ${
                             isOccupied
-                              ? 'border-amber-400/35 bg-amber-500/20 text-amber-200'
-                              : 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
+                              ? 'border-amber-600/35 bg-amber-50 text-amber-700'
+                              : 'border-red-900/30 bg-rose-500/15 text-red-900'
                           }`}
                         >
                           {isOccupied ? `${t.active_orders} Ordered` : 'Available'}
@@ -182,7 +182,7 @@ export function TablesPage() {
                       </div>
 
                       <div className="mt-4">
-                        <p className="text-lg font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                        <p className="text-lg font-extrabold text-white group-hover:text-amber-700 transition-colors">
                           Table {t.table_number}
                         </p>
                         <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-zinc-400 group-hover:text-zinc-200">
@@ -207,17 +207,17 @@ export function TablesPage() {
                     <Link
                       key={t.id}
                       to={`/menu?table=${t.table_number}`}
-                      className="glass-card group flex flex-col justify-between border-emerald-500/25 p-5 hover:border-emerald-400/60 hover:bg-rose-500/10 transition-all"
+                      className="glass-card group flex flex-col justify-between border-red-900/30 p-5 hover:border-red-900/30 hover:bg-rose-500/10 transition-all"
                     >
                       <div className="flex items-center justify-between">
-                        <UtensilsCrossed className="h-5 w-5 text-emerald-300" />
-                        <span className="rounded-full border border-emerald-400/35 bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                        <UtensilsCrossed className="h-5 w-5 text-red-900" />
+                        <span className="rounded-full border border-red-900/30 bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-red-900">
                           Available
                         </span>
                       </div>
                       <div className="mt-4">
                         <p className="text-lg font-extrabold text-white">Table {t.table_number}</p>
-                        <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-zinc-400 group-hover:text-emerald-300">
+                        <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-zinc-400 group-hover:text-red-900">
                           Select &amp; Order <ArrowRight className="h-3.5 w-3.5" />
                         </p>
                       </div>
@@ -238,13 +238,13 @@ export function TablesPage() {
                   {orderedTables.map((t) => (
                     <div
                       key={t.id}
-                      className="glass-card flex flex-col justify-between border-amber-400/40 bg-amber-500/10 p-5 space-y-4"
+                      className="glass-card flex flex-col justify-between border-amber-600/35 bg-amber-50 p-5 space-y-4"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-lg font-extrabold text-white">
                           Table {t.table_number}
                         </span>
-                        <span className="rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">
+                        <span className="rounded-full border border-amber-600/35 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
                           {t.active_orders} {t.active_orders === 1 ? 'Order' : 'Orders'}
                         </span>
                       </div>
@@ -264,7 +264,7 @@ export function TablesPage() {
                           }}
                           className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-bold text-zinc-200 hover:bg-white/10"
                         >
-                          <ClipboardList className="h-3.5 w-3.5 text-amber-300" />
+                          <ClipboardList className="h-3.5 w-3.5 text-amber-700" />
                           Orders
                         </Link>
                       </div>
@@ -297,10 +297,10 @@ export function TablesPage() {
                     {contracts.map((c) => (
                       <article key={c.id} className="glass-card p-5 space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-xs font-bold text-amber-300">
+                          <span className="font-mono text-xs font-bold text-amber-700">
                             Contract #{c.id} • {c.menu_package}
                           </span>
-                          <span className="rounded-full border border-emerald-400/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                          <span className="rounded-full border border-red-900/30 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-red-900">
                             {c.status}
                           </span>
                         </div>
@@ -317,11 +317,11 @@ export function TablesPage() {
                             {c.venue}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <Users className="h-3.5 w-3.5 text-emerald-400" />
+                            <Users className="h-3.5 w-3.5 text-red-900" />
                             {c.guests} Guests
                           </span>
                         </div>
-                        <p className="text-sm font-extrabold text-amber-300">
+                        <p className="text-sm font-extrabold text-amber-700">
                           {formatCurrency(c.total_amount)} ({formatCurrency(c.per_plate_rate)}/plate)
                         </p>
                       </article>

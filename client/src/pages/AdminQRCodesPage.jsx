@@ -96,7 +96,7 @@ function QRCodesSheet() {
             className="flex flex-wrap items-center gap-2 pt-1"
           >
             <div className="relative flex-1 min-w-[260px]">
-              <Wifi className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300" />
+              <Wifi className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-700" />
               <input
                 type="url"
                 required
@@ -108,7 +108,7 @@ function QRCodesSheet() {
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-400/50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-600/60"
             >
               <RefreshCw className="h-4 w-4" />
               Regenerate QRs

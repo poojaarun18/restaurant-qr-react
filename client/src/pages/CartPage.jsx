@@ -114,12 +114,12 @@ export function CartPage() {
           <div>
             <h1 className="text-2xl font-extrabold text-white">Review Your Order</h1>
             <p className="text-sm text-zinc-400">
-              Ordering for <strong className="text-amber-300">Table {tableNumber}</strong>
+              Ordering for <strong className="text-amber-700">Table {tableNumber}</strong>
             </p>
           </div>
           <Link
             to={`/menu?table=${tableNumber}`}
-            className="text-sm font-semibold text-amber-300 hover:text-amber-200"
+            className="text-sm font-semibold text-amber-700 hover:text-amber-700"
           >
             + Add more dishes
           </Link>
@@ -200,7 +200,7 @@ export function CartPage() {
                       </button>
                     </div>
 
-                    <span className="text-base font-extrabold text-amber-300">
+                    <span className="text-base font-extrabold text-amber-700">
                       {formatCurrency(menuItem.price * quantity)}
                     </span>
                   </div>
@@ -229,7 +229,7 @@ export function CartPage() {
               </div>
               <div className="flex items-center justify-between border-t border-white/10 pt-3">
                 <span className="text-base font-bold text-white">Grand Total (INR)</span>
-                <span className="text-2xl font-extrabold text-amber-300">
+                <span className="text-2xl font-extrabold text-amber-700">
                   {formatCurrency(estimatedSubtotal)}
                 </span>
               </div>

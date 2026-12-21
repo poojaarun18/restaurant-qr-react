@@ -117,8 +117,8 @@ function EventVideoReel({ contract }) {
         <span
           className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold backdrop-blur-md ${
             contract.status === 'Active Contract'
-              ? 'border-emerald-400/40 bg-rose-500/20 text-emerald-300'
-              : 'border-amber-400/40 bg-black/60 text-amber-300'
+              ? 'border-red-900/30 bg-rose-500/20 text-red-900'
+              : 'border-amber-600/35 bg-black/60 text-amber-700'
           }`}
         >
           <CheckCircle2 className="h-3 w-3" />
@@ -126,7 +126,7 @@ function EventVideoReel({ contract }) {
         </span>
 
         <span className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/65 px-2 py-1 font-mono text-[11px] font-bold text-zinc-200 backdrop-blur-md">
-          <Film className="h-3 w-3 text-amber-300" />
+          <Film className="h-3 w-3 text-amber-700" />
           {playing ? 'PLAYING REEL' : contract.duration}
         </span>
       </div>
@@ -178,7 +178,7 @@ export function ContractsPage() {
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
         <section className="glass-panel p-6 sm:p-9 flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
               <Briefcase className="h-4 w-4" />
               Proven Hospitality Track Record
             </p>
@@ -204,7 +204,7 @@ export function ContractsPage() {
               to="/cost-calculator"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3.5 text-sm font-bold text-white hover:bg-white/10"
             >
-              <Calculator className="h-4 w-4 text-amber-300" />
+              <Calculator className="h-4 w-4 text-amber-700" />
               Cost Calculator
             </Link>
           </div>
@@ -217,10 +217,10 @@ export function ContractsPage() {
               {placedContracts.map((c) => (
                 <div key={c.id} className="glass-card p-5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-amber-300">
+                    <span className="font-mono text-xs font-bold text-amber-700">
                       Contract #{c.id} • {c.menu_package}
                     </span>
-                    <span className="rounded-full border border-emerald-400/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                    <span className="rounded-full border border-red-900/30 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-red-900">
                       {c.status}
                     </span>
                   </div>
@@ -230,7 +230,7 @@ export function ContractsPage() {
                   <p className="text-xs text-zinc-400">
                     {c.event_date} • {c.venue} • {c.guests} Guests
                   </p>
-                  <p className="text-sm font-extrabold text-amber-300">
+                  <p className="text-sm font-extrabold text-amber-700">
                     {formatCurrency(c.total_amount)} ({formatCurrency(c.per_plate_rate)}/plate)
                   </p>
                 </div>
@@ -260,7 +260,7 @@ export function ContractsPage() {
                         {contract.date}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Users className="h-3.5 w-3.5 text-emerald-400" />
+                        <Users className="h-3.5 w-3.5 text-red-900" />
                         {contract.guests} Guests
                       </span>
                     </div>
@@ -282,14 +282,14 @@ export function ContractsPage() {
                       <p className="text-[11px] uppercase tracking-wider text-zinc-400">
                         Contract Value ({formatCurrency(contract.perPlate)}/plate)
                       </p>
-                      <p className="text-lg font-extrabold text-amber-300">
+                      <p className="text-lg font-extrabold text-amber-700">
                         {formatCurrency(totalValue)}
                       </p>
                     </div>
 
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold text-white hover:border-amber-400/50 hover:bg-white/10"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold text-white hover:border-amber-600/60 hover:bg-white/10"
                     >
                       Book Similar Contract
                       <ArrowRight className="h-3.5 w-3.5" />

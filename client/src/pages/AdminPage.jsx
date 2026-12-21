@@ -275,9 +275,9 @@ function AdminContent() {
           <div className="glass-panel p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
               <span>Today&apos;s Revenue</span>
-              <IndianRupee className="h-4 w-4 text-emerald-400" />
+              <IndianRupee className="h-4 w-4 text-red-900" />
             </div>
-            <p className="mt-2 text-2xl font-extrabold text-amber-300">
+            <p className="mt-2 text-2xl font-extrabold text-amber-700">
               {formatCurrency(orderHistory.today_total)}
             </p>
           </div>
@@ -306,7 +306,7 @@ function AdminContent() {
           <div className="glass-panel p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
               <span>Available Dishes</span>
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-red-900" />
             </div>
             <p className="mt-2 text-2xl font-extrabold text-white">
               {availableItemsCount}{' '}
@@ -490,7 +490,7 @@ function AdminContent() {
                           </div>
                           <p className="text-xs text-zinc-400">
                             {item.category_name} •{' '}
-                            <strong className="text-amber-300">{formatCurrency(item.price)}</strong>
+                            <strong className="text-amber-700">{formatCurrency(item.price)}</strong>
                           </p>
                         </div>
                       </div>
@@ -501,7 +501,7 @@ function AdminContent() {
                           onClick={() => handleToggleAvailability(item)}
                           className={`rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors ${
                             item.is_available
-                              ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
+                              ? 'border-red-900/30 bg-rose-500/15 text-red-900'
                               : 'border-rose-400/40 bg-rose-500/15 text-rose-300'
                           }`}
                         >
@@ -653,9 +653,9 @@ function AdminContent() {
                   </button>
                   <Link
                     to="/admin/qr-codes"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-400/50"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-amber-600/60"
                   >
-                    <QrCode className="h-4 w-4 text-amber-300" />
+                    <QrCode className="h-4 w-4 text-amber-700" />
                     Print QR Sheet
                   </Link>
                 </form>
@@ -667,15 +667,15 @@ function AdminContent() {
                       <div
                         key={table.id}
                         className={`glass-card flex flex-col justify-between p-4 ${
-                          isOccupied ? 'border-amber-400/40 bg-amber-500/10' : ''
+                          isOccupied ? 'border-amber-600/35 bg-amber-50' : ''
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                               isOccupied
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
-                                : 'bg-rose-500/15 text-emerald-300 border border-emerald-400/30'
+                                ? 'bg-amber-50 text-amber-700 border border-amber-600/35'
+                                : 'bg-rose-500/15 text-red-900 border border-red-900/30'
                             }`}
                           >
                             {isOccupied ? `${table.active_orders} Active` : 'Available'}
@@ -696,7 +696,7 @@ function AdminContent() {
                           </p>
                           <Link
                             to={`/menu?table=${table.table_number}`}
-                            className="text-xs font-semibold text-amber-300 hover:underline"
+                            className="text-xs font-semibold text-amber-700 hover:underline"
                           >
                             Open QR menu →
                           </Link>
@@ -716,7 +716,7 @@ function AdminContent() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                       Today&apos;s Revenue (INR)
                     </p>
-                    <p className="mt-1 text-3xl font-extrabold text-amber-300">
+                    <p className="mt-1 text-3xl font-extrabold text-amber-700">
                       {formatCurrency(orderHistory.today_total)}
                     </p>
                   </div>
@@ -751,7 +751,7 @@ function AdminContent() {
                       >
                         <div>
                           <div className="flex items-center gap-2.5">
-                            <span className="rounded-lg border border-amber-400/35 bg-ember-500/20 px-2.5 py-0.5 text-sm font-extrabold text-amber-300">
+                            <span className="rounded-lg border border-amber-600/35 bg-ember-500/20 px-2.5 py-0.5 text-sm font-extrabold text-amber-700">
                               Table {order.table_number}
                             </span>
                             <span className="font-mono text-sm font-bold text-white">
@@ -771,7 +771,7 @@ function AdminContent() {
                           </p>
                         </div>
 
-                        <span className="text-lg font-extrabold text-amber-300">
+                        <span className="text-lg font-extrabold text-amber-700">
                           {formatCurrency(order.total)}
                         </span>
                       </div>
@@ -796,7 +796,7 @@ function AdminContent() {
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="font-mono text-xs font-bold text-amber-300">
+                          <span className="font-mono text-xs font-bold text-amber-700">
                             Contract #{c.id}
                           </span>
                           <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 text-xs font-bold text-white">
@@ -805,9 +805,9 @@ function AdminContent() {
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${
                               c.status === 'Completed'
-                                ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
+                                ? 'border-red-900/30 bg-rose-500/15 text-red-900'
                                 : c.status === 'Confirmed'
-                                  ? 'border-amber-400/40 bg-amber-500/15 text-amber-300'
+                                  ? 'border-amber-600/35 bg-amber-50 text-amber-700'
                                   : 'border-white/15 bg-white/10 text-zinc-300'
                             }`}
                           >
@@ -821,12 +821,12 @@ function AdminContent() {
                           {c.event_date} • {c.venue} • {c.guests} Guests • Phone: {c.phone}
                         </p>
                         {c.notes && (
-                          <p className="text-xs text-amber-200/90">Notes: {c.notes}</p>
+                          <p className="text-xs text-amber-700/90">Notes: {c.notes}</p>
                         )}
                       </div>
 
                       <div className="flex flex-col items-end gap-2">
-                        <span className="text-xl font-extrabold text-amber-300">
+                        <span className="text-xl font-extrabold text-amber-700">
                           {formatCurrency(c.total_amount)}
                         </span>
                         <div className="flex gap-2">
@@ -857,7 +857,7 @@ function AdminContent() {
                                 });
                                 await loadAll();
                               }}
-                              className="rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
+                              className="rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-900"
                             >
                               Mark Completed
                             </button>

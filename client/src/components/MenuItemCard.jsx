@@ -48,12 +48,12 @@ export function MenuItemCard({
               }`}
             />
           </span>
-          <span className={item.is_veg ? '!text-emerald-300' : '!text-rose-300'}>
+          <span className={item.is_veg ? '!text-red-900' : '!text-rose-300'}>
             {item.is_veg ? 'Pure Veg' : 'Non-Veg'}
           </span>
         </div>
 
-        <span className="absolute bottom-3 right-3 rounded-xl border border-amber-300/40 bg-stone-900/85 px-3 py-1 text-sm font-extrabold !text-amber-300 backdrop-blur-md">
+        <span className="absolute bottom-3 right-3 rounded-xl border border-amber-600/35 bg-stone-900/85 px-3 py-1 text-sm font-extrabold !text-amber-300 backdrop-blur-md">
           {formatCurrency(item.price)}
         </span>
 
@@ -112,7 +112,7 @@ export function MenuItemCard({
                   onClick={() => setShowNoteInput((prev) => !prev)}
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
                     note || showNoteInput
-                      ? 'bg-ember-500/20 text-amber-300 border border-ember-500/35'
+                      ? 'bg-ember-500/20 text-amber-700 border border-ember-500/35'
                       : 'border border-white/10 bg-white/[0.05] text-zinc-300 hover:text-white'
                   }`}
                 >

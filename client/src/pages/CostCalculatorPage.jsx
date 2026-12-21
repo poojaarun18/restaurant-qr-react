@@ -109,7 +109,7 @@ export function CostCalculatorPage() {
         {/* Header */}
         <section className="glass-panel p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
               <Calculator className="h-4 w-4" />
               Live Cost Estimator
             </p>
@@ -140,14 +140,14 @@ export function CostCalculatorPage() {
 
         {/* Live Calculation KPI Strip */}
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="glass-panel p-4 border-amber-400/35 bg-ember-500/10">
-            <div className="flex items-center justify-between text-xs font-semibold text-amber-200">
+          <div className="glass-panel p-4 border-amber-600/35 bg-ember-500/10">
+            <div className="flex items-center justify-between text-xs font-semibold text-amber-700">
               <span>Per Member Cost</span>
-              <Users className="h-4 w-4 text-amber-300" />
+              <Users className="h-4 w-4 text-amber-700" />
             </div>
             <p
               data-testid="per-member-cost"
-              className="mt-2 text-2xl font-extrabold text-amber-300 sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold text-amber-700 sm:text-3xl"
             >
               {formatCurrency(calc.perMemberCost)}
             </p>
@@ -175,7 +175,7 @@ export function CostCalculatorPage() {
           <div className="glass-panel p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
               <span>Dish Subtotal</span>
-              <IndianRupee className="h-4 w-4 text-emerald-400" />
+              <IndianRupee className="h-4 w-4 text-red-900" />
             </div>
             <p className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
               {formatCurrency(calc.subtotal)}
@@ -183,14 +183,14 @@ export function CostCalculatorPage() {
             <p className="mt-0.5 text-[11px] text-zinc-400">Before taxes &amp; charges</p>
           </div>
 
-          <div className="glass-panel p-4 border-emerald-400/30 bg-rose-500/10">
+          <div className="glass-panel p-4 border-red-900/30 bg-rose-500/10">
             <div className="flex items-center justify-between text-xs font-semibold text-emerald-200">
               <span>Grand Total (INR)</span>
-              <IndianRupee className="h-4 w-4 text-emerald-300" />
+              <IndianRupee className="h-4 w-4 text-red-900" />
             </div>
             <p
               data-testid="grand-total-cost"
-              className="mt-2 text-2xl font-extrabold text-emerald-300 sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold text-red-900 sm:text-3xl"
             >
               {formatCurrency(calc.grandTotal)}
             </p>
@@ -241,7 +241,7 @@ export function CostCalculatorPage() {
 
             {/* Custom Plate Entry (works even offline or for custom buffet rates) */}
             <div className="rounded-xl border border-white/10 bg-black/30 p-3.5 space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
                 Custom Plates / Buffet Rate
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -329,7 +329,7 @@ export function CostCalculatorPage() {
                   <span className="font-bold text-white">{formatCurrency(calc.serviceAmount)}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-white/10 pt-2 text-base font-extrabold text-amber-300">
+              <div className="flex justify-between border-t border-white/10 pt-2 text-base font-extrabold text-amber-700">
                 <span>Per Member</span>
                 <span>{formatCurrency(calc.perMemberCost)}</span>
               </div>
@@ -345,7 +345,7 @@ export function CostCalculatorPage() {
                 onClick={() => setVegOnly((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
                   vegOnly
-                    ? 'border-emerald-400/60 bg-rose-500/20 text-emerald-300'
+                    ? 'border-red-900/30 bg-rose-500/20 text-red-900'
                     : 'border-white/10 bg-white/[0.04] text-zinc-300'
                 }`}
               >
@@ -365,7 +365,7 @@ export function CostCalculatorPage() {
                 </p>
                 <p className="text-xs text-zinc-400">
                   You can still calculate live splits right now using the{' '}
-                  <strong className="text-amber-300">Custom Plates / Buffet Rate</strong> box on
+                  <strong className="text-amber-700">Custom Plates / Buffet Rate</strong> box on
                   the left!
                 </p>
               </div>
@@ -388,7 +388,7 @@ export function CostCalculatorPage() {
                         />
                         <div className="min-w-0">
                           <h3 className="truncate text-sm font-bold text-white">{item.name}</h3>
-                          <p className="text-xs font-semibold text-amber-300">
+                          <p className="text-xs font-semibold text-amber-700">
                             {formatCurrency(item.price)} / plate
                           </p>
                         </div>

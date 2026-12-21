@@ -111,7 +111,7 @@ export function OrderStatusPage() {
                 Live Kitchen Status
               </p>
               <h1 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
-                Order <span className="font-mono text-amber-300">#{order.id}</span>
+                Order <span className="font-mono text-amber-700">#{order.id}</span>
               </h1>
               <p className="mt-1 text-xs text-zinc-400">
                 Placed {formatDateTime(order.created_at)} • Table {order.table_number}
@@ -121,15 +121,15 @@ export function OrderStatusPage() {
             <div className="flex items-center gap-2">
               <span
                 data-testid="order-status-badge"
-                className="rounded-full border border-amber-400/40 bg-ember-500/20 px-4 py-1.5 text-sm font-bold text-amber-300"
+                className="rounded-full border border-amber-600/35 bg-ember-500/20 px-4 py-1.5 text-sm font-bold text-amber-700"
               >
                 {order.status}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold border ${
                   connectionMode === 'live'
-                    ? 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
-                    : 'border-amber-400/35 bg-amber-500/15 text-amber-300'
+                    ? 'border-red-900/30 bg-rose-500/15 text-red-900'
+                    : 'border-amber-600/35 bg-amber-50 text-amber-700'
                 }`}
               >
                 <Radio className="h-3 w-3" />
@@ -148,11 +148,11 @@ export function OrderStatusPage() {
               <li key={item.id} className="flex items-start justify-between gap-4 py-3">
                 <div>
                   <p className="text-sm font-bold text-white">
-                    <span className="mr-2 font-mono text-amber-300">{item.quantity}x</span>
+                    <span className="mr-2 font-mono text-amber-700">{item.quantity}x</span>
                     {item.name}
                   </p>
                   {item.note && (
-                    <p className="mt-1 text-xs text-amber-300">Note: {item.note}</p>
+                    <p className="mt-1 text-xs text-amber-700">Note: {item.note}</p>
                   )}
                 </div>
                 <span className="text-sm font-semibold text-zinc-200">
@@ -164,7 +164,7 @@ export function OrderStatusPage() {
 
           <div className="flex items-center justify-between border-t border-white/10 pt-4">
             <span className="text-base font-bold text-zinc-200">Total Bill (INR)</span>
-            <span className="text-xl font-extrabold text-amber-300">
+            <span className="text-xl font-extrabold text-amber-700">
               {formatCurrency(order.total)}
             </span>
           </div>
