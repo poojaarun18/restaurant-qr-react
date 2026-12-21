@@ -97,7 +97,7 @@ export function ReviewsPage() {
       : '0.0';
 
   return (
-    <div className="min-h-screen pb-16 text-[#14241E]">
+    <div className="min-h-screen pb-16 text-[#1F1416]">
       <Navbar subtitle="Guest Reviews & Viewers" />
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
@@ -107,7 +107,7 @@ export function ReviewsPage() {
               <MessageSquareQuote className="h-4 w-4" />
               Guest Voices
             </p>
-            <h1 className="mt-1 text-2xl font-bold text-[#14241E] sm:text-4xl">
+            <h1 className="mt-1 text-2xl font-bold text-[#1F1416] sm:text-4xl">
               What Our Guests Say
             </h1>
             <p className="mt-1 text-sm text-stone-600">
@@ -132,17 +132,17 @@ export function ReviewsPage() {
               {[1, 2, 3, 4, 5].map((n) => (
                 <Star key={n} className="h-4 w-4 text-amber-500 fill-amber-500" />
               ))}
-              <span className="ml-1.5 text-sm font-extrabold text-[#14241E]">{avgRating}</span>
+              <span className="ml-1.5 text-sm font-extrabold text-[#1F1416]">{avgRating}</span>
             </div>
           </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
           <form onSubmit={handleSubmit} className="glass-panel p-6 space-y-4 h-fit">
-            <h2 className="text-xl font-bold text-[#14241E]">Share Your Experience</h2>
+            <h2 className="text-xl font-bold text-[#1F1416]">Share Your Experience</h2>
 
             {submitted && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-rose-50 p-3 text-xs font-semibold text-red-900">
                 <Sparkles className="h-4 w-4 shrink-0" />
                 Thank you! Your review has been added.
               </div>
@@ -219,7 +219,7 @@ export function ReviewsPage() {
             {reviews.length === 0 ? (
               <div className="glass-panel p-12 text-center space-y-2">
                 <MessageSquareQuote className="mx-auto h-10 w-10 text-stone-400" />
-                <h3 className="text-xl font-bold text-[#14241E]">No Reviews Yet</h3>
+                <h3 className="text-xl font-bold text-[#1F1416]">No Reviews Yet</h3>
                 <p className="text-sm text-stone-500">
                   All reviews have been removed. Use the form on the left to post a new review.
                 </p>
@@ -229,7 +229,7 @@ export function ReviewsPage() {
                 <article key={rev.id} className="glass-card p-5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-lg font-bold text-[#14241E]">{rev.name}</h3>
+                      <h3 className="text-lg font-bold text-[#1F1416]">{rev.name}</h3>
                       <p className="text-xs font-semibold text-amber-700">{rev.dish}</p>
                     </div>
                     <div className="flex items-center gap-2">

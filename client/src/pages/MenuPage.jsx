@@ -118,7 +118,7 @@ export function MenuPage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/menu?table=1"
-                className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800 transition-colors"
+                className="inline-flex items-center justify-center rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950 transition-colors"
               >
                 Open Table 1 Menu
               </Link>
@@ -188,7 +188,7 @@ export function MenuPage() {
             onClick={() => setVegOnly((prev) => !prev)}
             className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold backdrop-blur-md transition-all ${
               vegOnly
-                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/10'
+                ? 'border-emerald-400/60 bg-rose-500/20 text-emerald-300 shadow-lg shadow-emerald-500/10'
                 : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/20'
             }`}
           >
@@ -253,7 +253,7 @@ export function MenuPage() {
             type="button"
             data-testid="floating-cart-btn"
             onClick={() => setDrawerOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-amber-300/30 bg-emerald-700 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:bg-emerald-800 transition-all active:scale-[0.99]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-300/30 bg-red-900 px-5 py-3.5 text-white shadow-2xl shadow-ember-500/40 backdrop-blur-xl hover:bg-red-950 transition-all active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-black/25 text-sm font-extrabold">

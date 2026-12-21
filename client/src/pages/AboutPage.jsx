@@ -47,23 +47,23 @@ const MILESTONES = [
 
 export function AboutPage() {
   return (
-    <div className="min-h-screen pb-16 text-[#14241E]">
+    <div className="min-h-screen pb-16 text-[#1F1416]">
       <Navbar subtitle="Our Story & Heritage" />
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-12">
         {/* Heritage Hero */}
         <section className="glass-panel p-7 sm:p-11 grid gap-8 lg:grid-cols-12 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-900/20 bg-rose-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-red-900">
               <Flame className="h-3.5 w-3.5 text-amber-600" />
               Est. 2018 • MG Road, Bengaluru
             </span>
-            <h1 className="text-3xl font-bold text-[#14241E] sm:text-5xl">
+            <h1 className="text-3xl font-bold text-[#1F1416] sm:text-5xl">
               Crafted Over Charcoal,{' '}
-              <span className="text-emerald-700">Served With Warmth.</span>
+              <span className="text-red-900">Served With Warmth.</span>
             </h1>
             <p className="text-sm leading-relaxed text-stone-600 sm:text-base">
-              At <strong className="text-[#14241E]">Saffron &amp; Ember</strong>, every dish begins
+              At <strong className="text-[#1F1416]">Saffron &amp; Ember</strong>, every dish begins
               with single-origin whole spices, slow-simmered gravies, and hand-tended clay tandoor
               embers. Founded in 2018 in the heart of Bengaluru, we pair timeless Indian
               hospitality with effortless QR table ordering so your meal arrives piping hot without
@@ -80,7 +80,7 @@ export function AboutPage() {
               </Link>
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#14241E] hover:bg-stone-50"
+                className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#1F1416] hover:bg-stone-50"
               >
                 Explore Food Gallery
               </Link>
@@ -105,7 +105,7 @@ export function AboutPage() {
         <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {MILESTONES.map((m) => (
             <div key={m.label} className="glass-panel p-5 text-center space-y-1">
-              <p className="font-['Black_Ops_One'] text-2xl sm:text-3xl text-emerald-700">
+              <p className="font-['Black_Ops_One'] text-2xl sm:text-3xl text-red-900">
                 {m.value}
               </p>
               <p className="text-xs font-semibold text-stone-600">{m.label}</p>
@@ -117,23 +117,23 @@ export function AboutPage() {
         <section className="grid gap-5 sm:grid-cols-3">
           <Tilt3DCard maxTilt={8} className="glass-card p-6 space-y-2.5">
             <Award className="h-7 w-7 text-amber-600" />
-            <h2 className="text-xl font-bold text-[#14241E]">Authentic Spices</h2>
+            <h2 className="text-xl font-bold text-[#1F1416]">Authentic Spices</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Freshly stone-ground masalas roasted in-house every morning using Kashmiri saffron,
               Malabar black pepper, and Guntur chilies.
             </p>
           </Tilt3DCard>
           <Tilt3DCard maxTilt={8} className="glass-card p-6 space-y-2.5">
-            <Users className="h-7 w-7 text-emerald-700" />
-            <h2 className="text-xl font-bold text-[#14241E]">Master Chefs</h2>
+            <Users className="h-7 w-7 text-red-900" />
+            <h2 className="text-xl font-bold text-[#1F1416]">Master Chefs</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Led by culinary veterans specializing in Mughlai curries, Hyderabadi Dum Biryani,
               crispy South Indian dosas, and royal desserts.
             </p>
           </Tilt3DCard>
           <Tilt3DCard maxTilt={8} className="glass-card p-6 space-y-2.5">
-            <ShieldCheck className="h-7 w-7 text-emerald-700" />
-            <h2 className="text-xl font-bold text-[#14241E]">100% Hygienic Kitchen</h2>
+            <ShieldCheck className="h-7 w-7 text-red-900" />
+            <h2 className="text-xl font-bold text-[#1F1416]">100% Hygienic Kitchen</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Dedicated Pure Veg &amp; Non-Veg cooking stations, zero artificial food coloring, and
               live kitchen status tracking on your phone.
@@ -148,7 +148,7 @@ export function AboutPage() {
               <Sparkles className="h-3.5 w-3.5" />
               Culinary Leadership
             </p>
-            <h2 className="mt-1 text-3xl font-bold text-[#14241E]">Meet Our Master Chefs</h2>
+            <h2 className="mt-1 text-3xl font-bold text-[#1F1416]">Meet Our Master Chefs</h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -165,8 +165,8 @@ export function AboutPage() {
                   </span>
                 </div>
                 <div className="p-5 space-y-2">
-                  <h3 className="text-lg font-bold text-[#14241E]">{chef.name}</h3>
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  <h3 className="text-lg font-bold text-[#1F1416]">{chef.name}</h3>
+                  <p className="text-xs font-bold uppercase tracking-wider text-red-900">
                     {chef.role}
                   </p>
                   <p className="text-xs leading-relaxed text-stone-600">
@@ -181,11 +181,11 @@ export function AboutPage() {
         {/* Dining Experience & Location Banner */}
         <section className="glass-panel p-7 sm:p-10 grid gap-6 md:grid-cols-2 items-center">
           <div className="space-y-3">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-900">
               <Leaf className="h-4 w-4" />
               Dine-In &amp; Event Catering
             </p>
-            <h2 className="text-2xl font-bold text-[#14241E] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#1F1416] sm:text-3xl">
               Visit Saffron &amp; Ember Today
             </h2>
             <div className="space-y-2 text-sm text-stone-600">
@@ -194,7 +194,7 @@ export function AboutPage() {
                 42, Church Street &amp; MG Road Junction, Bengaluru 560001
               </p>
               <p className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-emerald-700 shrink-0" />
+                <Clock className="h-4 w-4 text-red-900 shrink-0" />
                 Open Daily: 11:00 AM – 11:30 PM (Lunch, Dinner &amp; Weekend Buffets)
               </p>
             </div>
@@ -203,14 +203,14 @@ export function AboutPage() {
           <div className="flex flex-wrap md:justify-end gap-3">
             <Link
               to="/place-contract"
-              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg"
+              className="inline-flex items-center gap-2 rounded-2xl bg-red-900 px-6 py-3.5 text-sm font-bold text-white shadow-lg"
             >
               Book Event Catering
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#14241E] hover:bg-stone-50"
+              className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#1F1416] hover:bg-stone-50"
             >
               Contact Us
             </Link>

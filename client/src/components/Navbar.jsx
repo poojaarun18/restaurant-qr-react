@@ -46,7 +46,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
           <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <BrandLogo size={42} />
             <div className="leading-tight">
-              <span className="block font-['Black_Ops_One'] text-xl leading-tight font-normal tracking-wide text-[#14241E] group-hover:text-emerald-700 transition-colors">
+              <span className="block font-['Black_Ops_One'] text-xl leading-tight font-normal tracking-wide text-[#1F1416] group-hover:text-red-900 transition-colors">
                 Saffron &amp; Ember
               </span>
               {subtitle && (
@@ -77,7 +77,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -88,7 +88,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/about"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/about'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -99,7 +99,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/gallery"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/gallery'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -110,7 +110,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/reviews"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/reviews'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -121,7 +121,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/contracts"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/contracts' || location.pathname === '/place-contract'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -132,7 +132,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/cost-calculator"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/cost-calculator'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -143,7 +143,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/contact"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/contact'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -167,7 +167,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to={activeTable ? `/menu?table=${activeTable}` : '/menu?table=1'}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/menu'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -178,7 +178,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/tables"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/tables'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -189,7 +189,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/orders"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/orders' || location.pathname.startsWith('/order/')
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -204,7 +204,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
             <div className="flex items-center gap-2">
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 sm:px-3 py-2 text-xs font-semibold text-stone-700 hover:border-emerald-600/50 hover:text-emerald-700 transition-all"
+                className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 sm:px-3 py-2 text-xs font-semibold text-stone-700 hover:border-emerald-600/50 hover:text-red-900 transition-all"
                 title="Admin Glass Console"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
@@ -228,7 +228,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/kitchen"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname === '/kitchen'
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -239,7 +239,7 @@ export function Navbar({ tableNumber = null, subtitle = null, rightSlot = null }
                 to="/admin"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   location.pathname.startsWith('/admin')
-                    ? 'bg-emerald-700 text-white shadow-md shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-md shadow-ember-500/25'
                     : 'text-zinc-300 hover:bg-white/10 hover:text-white'
                 }`}
               >

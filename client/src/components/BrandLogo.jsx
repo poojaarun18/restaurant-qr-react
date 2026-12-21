@@ -6,17 +6,17 @@ export function BrandLogo({ size = 44 }) {
       viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 drop-shadow-[0_6px_12px_rgba(6,78,59,0.25)] transition-transform duration-300 group-hover:scale-110 group-hover:[transform:perspective(400px)_rotateY(-18deg)_rotateX(10deg)]"
+      className="shrink-0 drop-shadow-[0_6px_12px_rgba(127,29,29,0.28)] transition-transform duration-300 group-hover:scale-110 group-hover:[transform:perspective(400px)_rotateY(-18deg)_rotateX(10deg)]"
       aria-hidden="true"
     >
-      {/* Solid Royal Gold & Emerald Restaurant Seal (no gradients) */}
-      <circle cx="32" cy="32" r="29" fill="#D97706" />
-      <circle cx="32" cy="32" r="24.5" fill="#065F46" stroke="#FEF3C7" strokeWidth="1.6" />
+      {/* Solid Royal Gold & Deep Burgundy Wine Restaurant Seal */}
+      <circle cx="32" cy="32" r="29" fill="#B45309" />
+      <circle cx="32" cy="32" r="24.5" fill="#7F1D1D" stroke="#FEF3C7" strokeWidth="1.6" />
 
       {/* Chef Hat (Toque) at Top */}
       <path
         d="M23 23.5C20.5 23.5 19 21.5 19.5 19.2C20 17 22 15.8 24.2 16.2C25.5 13.8 28.5 12.5 32 12.5C35.5 12.5 38.5 13.8 39.8 16.2C42 15.8 44 17 44.5 19.2C45 21.5 43.5 23.5 41 23.5V27.5H23V23.5Z"
-        fill="#FDFBF7"
+        fill="#FFFFFF"
       />
       <rect x="23" y="25.5" width="18" height="2.4" rx="1" fill="#FBBF24" />
 
@@ -36,7 +36,7 @@ export function BrandLogo({ size = 44 }) {
       />
 
       {/* Center Dinner Plate */}
-      <circle cx="32" cy="41" r="6.5" stroke="#FBBF24" strokeWidth="2.2" fill="#064E3B" />
+      <circle cx="32" cy="41" r="6.5" stroke="#FBBF24" strokeWidth="2.2" fill="#450A0A" />
       <circle cx="32" cy="41" r="3" fill="#FBBF24" />
 
       {/* Spoon (Right) */}

@@ -122,7 +122,7 @@ export function CartDrawer({ isOpen, onClose, tableNumber }) {
             <Link
               to="/cart"
               onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800 transition-all"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-red-950 transition-all"
             >
               Review & Place Order
               <ArrowRight className="h-4 w-4" />

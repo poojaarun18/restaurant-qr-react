@@ -70,7 +70,7 @@ export function ContactPage() {
             <h2 className="text-lg font-bold text-white">Send a Message</h2>
 
             {sent && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-300">
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-rose-500/15 p-3 text-xs font-semibold text-emerald-300">
                 <CheckCircle2 className="h-4 w-4" />
                 Message received! Our hospitality team will contact you shortly.
               </div>
@@ -115,7 +115,7 @@ export function ContactPage() {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950"
             >
               <Send className="h-4 w-4" />
               Send Message

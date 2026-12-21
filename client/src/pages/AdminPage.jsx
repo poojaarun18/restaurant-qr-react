@@ -261,7 +261,7 @@ function AdminContent() {
         rightSlot={
           <Link
             to="/admin/qr-codes"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-red-950 transition-all"
           >
             <QrCode className="h-4 w-4" />
             QR Codes Sheet
@@ -327,7 +327,7 @@ function AdminContent() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-all ${
                   isActive
-                    ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
+                    ? 'bg-red-900 text-white shadow-lg shadow-ember-500/25'
                     : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25 hover:text-white'
                 }`}
               >
@@ -451,7 +451,7 @@ function AdminContent() {
                     <button
                       type="submit"
                       disabled={actionBusy}
-                      className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800 disabled:opacity-50"
+                      className="flex-1 rounded-xl bg-red-900 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950 disabled:opacity-50"
                     >
                       {editingItemId ? 'Update Dish' : 'Add Dish'}
                     </button>
@@ -501,7 +501,7 @@ function AdminContent() {
                           onClick={() => handleToggleAvailability(item)}
                           className={`rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors ${
                             item.is_available
-                              ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                              ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
                               : 'border-rose-400/40 bg-rose-500/15 text-rose-300'
                           }`}
                         >
@@ -560,7 +560,7 @@ function AdminContent() {
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-950"
                   >
                     <Plus className="h-4 w-4" />
                     Add
@@ -584,7 +584,7 @@ function AdminContent() {
                           <button
                             type="button"
                             onClick={() => handleSaveCategory(cat.id)}
-                            className="rounded-lg bg-emerald-500 p-2 text-white"
+                            className="rounded-lg bg-rose-500 p-2 text-white"
                           >
                             <Check className="h-4 w-4" />
                           </button>
@@ -646,7 +646,7 @@ function AdminContent() {
                   <button
                     type="submit"
                     disabled={actionBusy}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-950"
                   >
                     <Plus className="h-4 w-4" />
                     Add Table
@@ -675,7 +675,7 @@ function AdminContent() {
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                               isOccupied
                                 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
-                                : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
+                                : 'bg-rose-500/15 text-emerald-300 border border-emerald-400/30'
                             }`}
                           >
                             {isOccupied ? `${table.active_orders} Active` : 'Available'}
@@ -805,7 +805,7 @@ function AdminContent() {
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${
                               c.status === 'Completed'
-                                ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                                ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
                                 : c.status === 'Confirmed'
                                   ? 'border-amber-400/40 bg-amber-500/15 text-amber-300'
                                   : 'border-white/15 bg-white/10 text-zinc-300'
@@ -857,7 +857,7 @@ function AdminContent() {
                                 });
                                 await loadAll();
                               }}
-                              className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
+                              className="rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
                             >
                               Mark Completed
                             </button>

@@ -60,7 +60,7 @@ function QRCodesSheet() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950"
             >
               <Printer className="h-4 w-4" />
               Print QR Codes
@@ -81,7 +81,7 @@ function QRCodesSheet() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-950"
             >
               <Printer className="h-4 w-4" />
               Print Sheet

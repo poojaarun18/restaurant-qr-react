@@ -77,7 +77,7 @@ export function MenuItemCard({
               type="button"
               disabled={!item.is_available}
               onClick={() => onAdd(item)}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 transition-all hover:bg-emerald-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/20 transition-all hover:bg-red-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
             >
               <Plus className="h-4 w-4" />
               {item.is_available ? 'Add to Order' : 'Unavailable'}

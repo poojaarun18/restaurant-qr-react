@@ -183,7 +183,7 @@ export function CostCalculatorPage() {
             <p className="mt-0.5 text-[11px] text-zinc-400">Before taxes &amp; charges</p>
           </div>
 
-          <div className="glass-panel p-4 border-emerald-400/30 bg-emerald-500/10">
+          <div className="glass-panel p-4 border-emerald-400/30 bg-rose-500/10">
             <div className="flex items-center justify-between text-xs font-semibold text-emerald-200">
               <span>Grand Total (INR)</span>
               <IndianRupee className="h-4 w-4 text-emerald-300" />
@@ -299,7 +299,7 @@ export function CostCalculatorPage() {
                     onClick={() => setServicePct(pct)}
                     className={`rounded-xl py-2 text-xs font-bold transition-all ${
                       servicePct === pct
-                        ? 'bg-emerald-700 text-white'
+                        ? 'bg-red-900 text-white'
                         : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
                     }`}
                   >
@@ -345,7 +345,7 @@ export function CostCalculatorPage() {
                 onClick={() => setVegOnly((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
                   vegOnly
-                    ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-300'
+                    ? 'border-emerald-400/60 bg-rose-500/20 text-emerald-300'
                     : 'border-white/10 bg-white/[0.04] text-zinc-300'
                 }`}
               >

@@ -25,7 +25,7 @@ const COLUMNS = [
     status: 'Ready',
     title: 'Ready to Serve',
     headerClass: 'border-emerald-400/40 text-emerald-300',
-    panelClass: 'border-emerald-500/20 bg-emerald-500/[0.03]',
+    panelClass: 'border-emerald-500/20 bg-rose-500/[0.03]',
   },
   {
     status: 'Served',
@@ -179,7 +179,7 @@ function KitchenBoard() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${
                 connectionMode === 'live'
-                  ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+                  ? 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
                   : 'border-amber-400/35 bg-amber-500/15 text-amber-300'
               }`}
             >

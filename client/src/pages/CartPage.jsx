@@ -83,7 +83,7 @@ export function CartPage() {
             <p className="mt-2 text-sm text-zinc-400">{tableError}</p>
             <Link
               to="/"
-              className="mt-5 inline-block rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white"
+              className="mt-5 inline-block rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white"
             >
               Return Home
             </Link>
@@ -141,7 +141,7 @@ export function CartPage() {
             </p>
             <Link
               to={`/menu?table=${tableNumber}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-800 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-red-900 px-6 py-3 text-sm font-bold text-white hover:bg-red-950 transition-colors"
             >
               Browse Menu
             </Link>
@@ -242,7 +242,7 @@ export function CartPage() {
                 data-testid="place-order-btn"
                 disabled={submitting}
                 onClick={handlePlaceOrder}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-4 text-base font-bold text-white shadow-xl shadow-ember-500/25 hover:bg-emerald-800 transition-all active:scale-[0.99] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 px-6 py-4 text-base font-bold text-white shadow-xl shadow-ember-500/25 hover:bg-red-950 transition-all active:scale-[0.99] disabled:opacity-60"
               >
                 {submitting ? (
                   <>

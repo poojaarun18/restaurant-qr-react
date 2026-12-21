@@ -98,7 +98,7 @@ export function OrdersListPage() {
             </button>
             <Link
               to="/place-contract"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-ember-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-ember-500/20"
             >
               <Plus className="h-3.5 w-3.5" />
               Place Contract
@@ -119,7 +119,7 @@ export function OrdersListPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
                 activeTab === tab.id
-                  ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
+                  ? 'bg-red-900 text-white shadow-lg shadow-ember-500/25'
                   : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
               }`}
             >
@@ -184,7 +184,7 @@ export function OrdersListPage() {
                                   className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
                                     isOccupied
                                       ? 'border-amber-400/40 bg-amber-500/20 text-amber-300'
-                                      : 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+                                      : 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
                                   }`}
                                 >
                                   {isOccupied ? 'Active Order' : 'Available'}
@@ -208,7 +208,7 @@ export function OrdersListPage() {
                                   </button>
                                   <Link
                                     to={`/menu?table=${t.table_number}`}
-                                    className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white"
+                                    className="rounded-lg bg-red-900 px-3 py-1.5 text-xs font-bold text-white"
                                   >
                                     Menu
                                   </Link>
@@ -309,7 +309,7 @@ export function OrdersListPage() {
                     </p>
                     <Link
                       to="/place-contract"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-4 py-2 text-xs font-bold text-white"
                     >
                       Place Event Contract <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -362,7 +362,7 @@ export function OrdersListPage() {
                                 <span
                                   className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
                                     c.status === 'Completed'
-                                      ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                                      ? 'border-emerald-400/40 bg-rose-500/15 text-emerald-300'
                                       : c.status === 'Confirmed'
                                         ? 'border-amber-400/40 bg-amber-500/15 text-amber-300'
                                         : 'border-white/15 bg-white/10 text-zinc-200'

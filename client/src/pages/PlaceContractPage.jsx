@@ -112,7 +112,7 @@ export function PlaceContractPage() {
         </section>
 
         {createdContract ? (
-          <section className="glass-panel p-8 space-y-6 border-emerald-400/40 bg-emerald-500/10">
+          <section className="glass-panel p-8 space-y-6 border-emerald-400/40 bg-rose-500/10">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-10 w-10 text-emerald-400" />
               <div>
@@ -166,7 +166,7 @@ export function PlaceContractPage() {
                     notes: '',
                   });
                 }}
-                className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white"
+                className="rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white"
               >
                 Place Another Contract
               </button>
@@ -349,7 +349,7 @@ export function PlaceContractPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3.5 text-base font-extrabold text-white shadow-xl shadow-ember-500/25 hover:bg-emerald-800 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 py-3.5 text-base font-extrabold text-white shadow-xl shadow-ember-500/25 hover:bg-red-950 disabled:opacity-60"
               >
                 {submitting ? (
                   <>

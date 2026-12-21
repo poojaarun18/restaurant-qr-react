@@ -94,7 +94,7 @@ export function OrderStatusPage() {
           order?.table_number ? (
             <Link
               to={`/menu?table=${order.table_number}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-3 py-2 text-xs font-bold text-white hover:bg-red-950 transition-colors"
             >
               <UtensilsCrossed className="h-3.5 w-3.5" />
               Order More
@@ -128,7 +128,7 @@ export function OrderStatusPage() {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold border ${
                   connectionMode === 'live'
-                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+                    ? 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
                     : 'border-amber-400/35 bg-amber-500/15 text-amber-300'
                 }`}
               >

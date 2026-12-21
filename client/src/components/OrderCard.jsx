@@ -10,12 +10,12 @@ const NEXT_ACTION = {
   Preparing: {
     nextStatus: 'Ready',
     label: 'Mark Ready',
-    color: 'bg-emerald-700 hover:bg-emerald-800 shadow-emerald-500/25',
+    color: 'bg-red-900 hover:bg-red-950 shadow-emerald-500/25',
   },
   Ready: {
     nextStatus: 'Served',
     label: 'Mark Served',
-    color: 'bg-emerald-700 hover:bg-emerald-800 shadow-ember-500/25',
+    color: 'bg-red-900 hover:bg-red-950 shadow-ember-500/25',
   },
   Served: null,
 };
@@ -88,7 +88,7 @@ export function OrderCard({ order, onStatusChange, updatingId, isHighlighted }) 
           <ArrowRight className="h-4 w-4" />
         </button>
       ) : (
-        <div className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 py-2 text-xs font-bold text-emerald-300">
+        <div className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-rose-500/15 py-2 text-xs font-bold text-emerald-300">
           <CheckCircle2 className="h-4 w-4" />
           Served to Table {order.table_number}
         </div>

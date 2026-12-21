@@ -77,7 +77,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen text-[#14241E]">
+    <div className="min-h-screen text-[#1F1416]">
       <Navbar subtitle="Royal Indian Dining" />
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-14">
@@ -85,7 +85,7 @@ export function LandingPage() {
         <section className="glass-panel relative overflow-hidden p-7 sm:p-12 [perspective:1400px]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-rose-500/10 blur-3xl"
           />
           <div
             aria-hidden="true"
@@ -94,20 +94,20 @@ export function LandingPage() {
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-900/20 bg-rose-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-red-900">
                 <Sparkles className="h-3.5 w-3.5 text-amber-600" />
                 Fine Indian Kitchen &amp; Tandoor
               </div>
 
-              <h1 className="text-4xl font-bold tracking-tight text-[#14241E] sm:text-5xl lg:text-6xl leading-[1.06]">
+              <h1 className="text-4xl font-bold tracking-tight text-[#1F1416] sm:text-5xl lg:text-6xl leading-[1.06]">
                 Royal Flavors,{' '}
-                <span className="text-emerald-700">
+                <span className="text-red-900">
                   Served Fresh at Your Table.
                 </span>
               </h1>
 
               <p className="max-w-lg text-sm leading-relaxed text-stone-600 sm:text-base">
-                Welcome to <strong className="text-[#14241E]">Saffron &amp; Ember</strong>. Savor
+                Welcome to <strong className="text-[#1F1416]">Saffron &amp; Ember</strong>. Savor
                 charcoal-roasted tandoor delicacies, slow-simmered curries, crisp South Indian
                 dosas, and aromatic Hyderabadi dum biryani—crafted fresh to order at your table.
               </p>
@@ -125,7 +125,7 @@ export function LandingPage() {
 
                 <Link
                   to="/place-contract"
-                  className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-emerald-950/30 bg-emerald-700 px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,78,59,0.25)] hover:bg-emerald-800 active:translate-y-1 active:border-b-0 transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-emerald-950/30 bg-red-900 px-6 py-4 text-sm font-bold text-white shadow-[0_10px_24px_rgba(6,78,59,0.25)] hover:bg-red-950 active:translate-y-1 active:border-b-0 transition-all"
                 >
                   <Briefcase className="h-4 w-4 text-amber-300" />
                   Book Event Contract
@@ -135,17 +135,17 @@ export function LandingPage() {
               {/* Editorial Stats Strip */}
               <div className="grid grid-cols-3 gap-3 border-t border-stone-200 pt-5 text-xs">
                 <div>
-                  <p className="flex items-center gap-1 font-extrabold text-sm text-[#14241E]">
+                  <p className="flex items-center gap-1 font-extrabold text-sm text-[#1F1416]">
                     <Star className="h-4 w-4 text-amber-500 fill-amber-500" /> 4.9 / 5
                   </p>
                   <p className="text-stone-500">1,200+ Diners</p>
                 </div>
                 <div>
-                  <p className="font-extrabold text-sm text-[#14241E]">11 AM – 11:30 PM</p>
+                  <p className="font-extrabold text-sm text-[#1F1416]">11 AM – 11:30 PM</p>
                   <p className="text-stone-500">Open Every Day</p>
                 </div>
                 <div>
-                  <p className="flex items-center gap-1 font-extrabold text-sm text-emerald-700">
+                  <p className="flex items-center gap-1 font-extrabold text-sm text-red-900">
                     <Clock className="h-4 w-4" /> 15 Min
                   </p>
                   <p className="text-stone-500">Fresh Table Serve</p>
@@ -172,10 +172,10 @@ export function LandingPage() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
                       House Signature
                     </p>
-                    <p className="font-['Black_Ops_One'] text-base font-normal tracking-wide text-[#14241E]">
+                    <p className="font-['Black_Ops_One'] text-base font-normal tracking-wide text-[#1F1416]">
                       Hyderabadi Dum Biryani
                     </p>
-                    <p className="text-xs font-bold text-emerald-700">₹360</p>
+                    <p className="text-xs font-bold text-red-900">₹360</p>
                   </div>
                 </Tilt3DCard>
 
@@ -187,10 +187,10 @@ export function LandingPage() {
                       className="h-36 w-full rounded-xl object-cover"
                     />
                     <div className="p-2.5 flex items-center justify-between">
-                      <span className="font-['Black_Ops_One'] text-sm font-normal tracking-wide text-[#14241E]">
+                      <span className="font-['Black_Ops_One'] text-sm font-normal tracking-wide text-[#1F1416]">
                         Paneer Tikka
                       </span>
-                      <span className="text-xs font-bold text-emerald-700">₹260</span>
+                      <span className="text-xs font-bold text-red-900">₹260</span>
                     </div>
                   </Tilt3DCard>
 
@@ -210,17 +210,17 @@ export function LandingPage() {
         {/* 3D Interactive Hospitality Feature Cards */}
         <section className="grid gap-5 sm:grid-cols-3">
           <Tilt3DCard maxTilt={9} className="glass-card p-6 space-y-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-red-900 border border-rose-200">
               <QrCode className="h-5 w-5" />
             </div>
-            <h2 className="text-xl font-bold text-[#14241E]">Table QR Ordering</h2>
+            <h2 className="text-xl font-bold text-[#1F1416]">Table QR Ordering</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Scan your table&apos;s QR code or pick your table number to order fresh dishes and
               track live kitchen progress.
             </p>
             <Link
               to="/tables"
-              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-red-900 hover:underline"
             >
               Choose Table <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -230,7 +230,7 @@ export function LandingPage() {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
               <Briefcase className="h-5 w-5" />
             </div>
-            <h2 className="text-xl font-bold text-[#14241E]">Event Catering Contracts</h2>
+            <h2 className="text-xl font-bold text-[#1F1416]">Event Catering Contracts</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Watch highlights from our completed banquets and book Silver, Gold, or Royal packages
               for your next event.
@@ -244,17 +244,17 @@ export function LandingPage() {
           </Tilt3DCard>
 
           <Tilt3DCard maxTilt={9} className="glass-card p-6 space-y-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-red-900 border border-rose-200">
               <Calculator className="h-5 w-5" />
             </div>
-            <h2 className="text-xl font-bold text-[#14241E]">Live Per-Plate Cost Split</h2>
+            <h2 className="text-xl font-bold text-[#1F1416]">Live Per-Plate Cost Split</h2>
             <p className="text-xs leading-relaxed text-stone-600">
               Plan group dinners or banquets with real-time per-member and per-plate INR (₹)
               calculations.
             </p>
             <Link
               to="/cost-calculator"
-              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-red-900 hover:underline"
             >
               Open Calculator <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -268,11 +268,11 @@ export function LandingPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
                 40 Authentic Dishes
               </p>
-              <h2 className="text-3xl font-bold text-[#14241E]">Explore Our Kitchen</h2>
+              <h2 className="text-3xl font-bold text-[#1F1416]">Explore Our Kitchen</h2>
             </div>
             <Link
               to="/tables"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-red-900 hover:text-red-900"
             >
               View Full Menu <ArrowRight className="h-4 w-4" />
             </Link>
@@ -291,12 +291,12 @@ export function LandingPage() {
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="text-[11px] font-extrabold text-emerald-700">
+                    <span className="text-[11px] font-extrabold text-red-900">
                       From {cat.starting}
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#14241E]">{cat.name}</h3>
+                    <h3 className="text-sm font-bold text-[#1F1416]">{cat.name}</h3>
                     <p className="mt-0.5 text-[11px] text-stone-500">{cat.tag}</p>
                   </div>
                 </Link>
@@ -324,7 +324,7 @@ export function LandingPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Our Culinary Philosophy
             </p>
-            <h2 className="text-3xl font-bold text-[#14241E] sm:text-4xl">
+            <h2 className="text-3xl font-bold text-[#1F1416] sm:text-4xl">
               Stone-Ground Spices &amp; Charcoal Tandoor Craft
             </h2>
             <p className="text-sm leading-relaxed text-stone-600">
@@ -335,15 +335,15 @@ export function LandingPage() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
               <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                <p className="font-bold text-[#14241E]">Separate Veg Kitchen</p>
+                <p className="font-bold text-[#1F1416]">Separate Veg Kitchen</p>
                 <p className="text-stone-500 mt-0.5">Dedicated utensils &amp; prep</p>
               </div>
               <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                <p className="font-bold text-[#14241E]">Zero Artificial Colors</p>
+                <p className="font-bold text-[#1F1416]">Zero Artificial Colors</p>
                 <p className="text-stone-500 mt-0.5">Pure Kashmiri saffron &amp; herbs</p>
               </div>
               <div className="rounded-xl border border-stone-200 bg-stone-50 p-3">
-                <p className="font-bold text-[#14241E]">Live Kitchen Updates</p>
+                <p className="font-bold text-[#1F1416]">Live Kitchen Updates</p>
                 <p className="text-stone-500 mt-0.5">Track every dish on your phone</p>
               </div>
             </div>
@@ -357,11 +357,11 @@ export function LandingPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
                 Curated Meals
               </p>
-              <h2 className="text-3xl font-bold text-[#14241E]">Today&apos;s Chef Combos</h2>
+              <h2 className="text-3xl font-bold text-[#1F1416]">Today&apos;s Chef Combos</h2>
             </div>
             <Link
               to="/cost-calculator"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-red-900 hover:text-red-900"
             >
               Split Bill with Friends <ArrowRight className="h-4 w-4" />
             </Link>
@@ -384,11 +384,11 @@ export function LandingPage() {
                   </span>
                 </div>
                 <div className="p-5 space-y-3">
-                  <h3 className="text-lg font-bold text-[#14241E]">{combo.title}</h3>
+                  <h3 className="text-lg font-bold text-[#1F1416]">{combo.title}</h3>
                   <p className="text-xs leading-relaxed text-stone-600">{combo.description}</p>
                   <Link
                     to={`/menu?table=${savedTable}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-red-900 hover:underline"
                   >
                     Order Combo Now <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -406,11 +406,11 @@ export function LandingPage() {
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
                   Guest Favorites
                 </p>
-                <h2 className="text-3xl font-bold text-[#14241E]">Signature Dishes</h2>
+                <h2 className="text-3xl font-bold text-[#1F1416]">Signature Dishes</h2>
               </div>
               <Link
                 to="/tables"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-red-900 hover:text-red-900"
               >
                 Order from Your Table <ArrowRight className="h-4 w-4" />
               </Link>
@@ -431,7 +431,7 @@ export function LandingPage() {
                       </span>
                     </div>
                     <div className="p-4 flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-[#14241E] group-hover:text-emerald-700 transition-colors">
+                      <h3 className="text-lg font-bold text-[#1F1416] group-hover:text-red-900 transition-colors">
                         {item.name}
                       </h3>
                       <span className="text-xs font-bold text-amber-700">Order →</span>
@@ -449,7 +449,7 @@ export function LandingPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Weddings • Corporate Summits • Private Banquets
             </p>
-            <h2 className="text-2xl font-bold text-[#14241E] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#1F1416] sm:text-3xl">
               Planning a Celebration or Corporate Event?
             </h2>
             <p className="text-sm text-stone-600">
@@ -467,7 +467,7 @@ export function LandingPage() {
             </Link>
             <Link
               to="/contracts"
-              className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#14241E] hover:bg-stone-50"
+              className="inline-flex items-center gap-2 rounded-2xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-bold text-[#1F1416] hover:bg-stone-50"
             >
               Watch Event Videos
             </Link>
@@ -479,13 +479,13 @@ export function LandingPage() {
       <footer className="border-t border-stone-200 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 text-xs text-stone-600">
           <div className="flex flex-wrap items-center gap-5">
-            <span className="font-bold text-[#14241E]">Saffron &amp; Ember Restaurant</span>
+            <span className="font-bold text-[#1F1416]">Saffron &amp; Ember Restaurant</span>
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-amber-700" />
               MG Road, Bengaluru
             </span>
             <span className="inline-flex items-center gap-1">
-              <Phone className="h-3.5 w-3.5 text-emerald-700" />
+              <Phone className="h-3.5 w-3.5 text-red-900" />
               +91 98765 43210
             </span>
           </div>
@@ -493,14 +493,14 @@ export function LandingPage() {
           <div className="flex items-center gap-4">
             <Link
               to="/kitchen"
-              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-emerald-700 transition-colors"
+              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-red-900 transition-colors"
             >
               <ChefHat className="h-3.5 w-3.5" />
               Kitchen Portal
             </Link>
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-emerald-700 transition-colors"
+              className="inline-flex items-center gap-1.5 text-stone-600 hover:text-red-900 transition-colors"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               Admin Console

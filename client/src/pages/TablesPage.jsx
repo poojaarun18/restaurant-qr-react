@@ -59,7 +59,7 @@ export function TablesPage() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
         <div className="glass-panel p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-900">
               <ShieldCheck className="h-4 w-4" />
               Table Dining &amp; Hospitality
             </p>
@@ -75,7 +75,7 @@ export function TablesPage() {
           {savedTable && (
             <Link
               to={`/menu?table=${savedTable}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-emerald-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-red-950"
             >
               Open Table {savedTable} Menu
               <ArrowRight className="h-4 w-4" />
@@ -90,7 +90,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('choose')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'choose'
-                ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
+                ? 'bg-red-900 text-white shadow-lg shadow-ember-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -103,7 +103,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('available')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'available'
-                ? 'bg-emerald-700 text-white shadow-lg shadow-emerald-500/25'
+                ? 'bg-red-900 text-white shadow-lg shadow-emerald-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -129,7 +129,7 @@ export function TablesPage() {
             onClick={() => setActiveTab('contracts')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === 'contracts'
-                ? 'bg-emerald-700 text-white shadow-lg shadow-ember-500/25'
+                ? 'bg-red-900 text-white shadow-lg shadow-ember-500/25'
                 : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/10'
             }`}
           >
@@ -174,7 +174,7 @@ export function TablesPage() {
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase border ${
                             isOccupied
                               ? 'border-amber-400/35 bg-amber-500/20 text-amber-200'
-                              : 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+                              : 'border-emerald-400/35 bg-rose-500/15 text-emerald-300'
                           }`}
                         >
                           {isOccupied ? `${t.active_orders} Ordered` : 'Available'}
@@ -207,11 +207,11 @@ export function TablesPage() {
                     <Link
                       key={t.id}
                       to={`/menu?table=${t.table_number}`}
-                      className="glass-card group flex flex-col justify-between border-emerald-500/25 p-5 hover:border-emerald-400/60 hover:bg-emerald-500/10 transition-all"
+                      className="glass-card group flex flex-col justify-between border-emerald-500/25 p-5 hover:border-emerald-400/60 hover:bg-rose-500/10 transition-all"
                     >
                       <div className="flex items-center justify-between">
                         <UtensilsCrossed className="h-5 w-5 text-emerald-300" />
-                        <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                        <span className="rounded-full border border-emerald-400/35 bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
                           Available
                         </span>
                       </div>
@@ -252,7 +252,7 @@ export function TablesPage() {
                       <div className="flex items-center gap-2">
                         <Link
                           to={`/menu?table=${t.table_number}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
+                          className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-red-900 px-3 py-2 text-xs font-bold text-white"
                         >
                           Order More
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -281,7 +281,7 @@ export function TablesPage() {
                   <h2 className="text-lg font-extrabold text-white">Event Order Contracts</h2>
                   <Link
                     to="/place-contract"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-red-900 px-4 py-2 text-xs font-bold text-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Place Event Contract
@@ -300,7 +300,7 @@ export function TablesPage() {
                           <span className="font-mono text-xs font-bold text-amber-300">
                             Contract #{c.id} • {c.menu_package}
                           </span>
-                          <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                          <span className="rounded-full border border-emerald-400/35 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                             {c.status}
                           </span>
                         </div>

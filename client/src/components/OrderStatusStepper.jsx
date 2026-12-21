@@ -48,7 +48,7 @@ export function OrderStatusStepper({ status }) {
                 isCurrent
                   ? 'border-amber-400/60 bg-ember-500/20 shadow-lg shadow-ember-500/15'
                   : isCompleted
-                    ? 'border-emerald-400/40 bg-emerald-500/15'
+                    ? 'border-emerald-400/40 bg-rose-500/15'
                     : 'border-white/10 bg-white/[0.03] opacity-60'
               }`}
             >
@@ -57,7 +57,7 @@ export function OrderStatusStepper({ status }) {
                   isCurrent
                     ? 'border-amber-300 bg-ember-500 text-white animate-pulse'
                     : isCompleted
-                      ? 'border-emerald-300 bg-emerald-500 text-white'
+                      ? 'border-emerald-300 bg-rose-500 text-white'
                       : 'border-zinc-700 bg-black/50 text-zinc-500'
                 }`}
               >
