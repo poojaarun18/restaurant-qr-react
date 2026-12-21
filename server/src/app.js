@@ -8,6 +8,7 @@ import { initDatabase } from './db.js';
 import { isSupabaseConfigured } from './supabase.js';
 import { createRateLimiter, securityHeaders } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
+import siteAuthRoutes from './routes/siteAuth.js';
 import publicRoutes from './routes/public.js';
 import ordersRoutes from './routes/orders.js';
 import kitchenRoutes from './routes/kitchen.js';
@@ -33,6 +34,7 @@ const authLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 const orderLimiter = createRateLimiter({ windowMs: 60_000, max: 40 });
 
 app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/site-auth', authLimiter, siteAuthRoutes);
 app.use('/api', publicRoutes);
 app.use('/api/orders', orderLimiter, ordersRoutes);
 app.use('/api/kitchen', kitchenRoutes);

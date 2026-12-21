@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { SiteAuthGate } from './components/SiteAuthGate';
 import { LandingPage } from './pages/LandingPage';
 import { AboutPage } from './pages/AboutPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -132,28 +133,30 @@ export default function App() {
       <CartProvider>
         <GlobalClickRipple />
         <GlobalScroll3D />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/reviews" element={<ReviewsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/cost-calculator" element={<CostCalculatorPage />} />
-            <Route path="/contracts" element={<ContractsPage />} />
-            <Route path="/place-contract" element={<PlaceContractPage />} />
-            <Route path="/menu" element={<MenuPage />} />
-            <Route path="/tables" element={<TablesPage />} />
-            <Route path="/orders" element={<OrdersListPage />} />
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/order/:id" element={<OrderStatusPage />} />
-            <Route path="/kitchen" element={<KitchenDashboardPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="/admin/qr-codes" element={<AdminQRCodesPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
+        <SiteAuthGate>
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/reviews" element={<ReviewsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/cost-calculator" element={<CostCalculatorPage />} />
+              <Route path="/contracts" element={<ContractsPage />} />
+              <Route path="/place-contract" element={<PlaceContractPage />} />
+              <Route path="/menu" element={<MenuPage />} />
+              <Route path="/tables" element={<TablesPage />} />
+              <Route path="/orders" element={<OrdersListPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/order/:id" element={<OrderStatusPage />} />
+              <Route path="/kitchen" element={<KitchenDashboardPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/qr-codes" element={<AdminQRCodesPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </SiteAuthGate>
       </CartProvider>
     </AuthProvider>
   );
