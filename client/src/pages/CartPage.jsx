@@ -38,8 +38,18 @@ export function CartPage() {
     setSubmitError(null);
 
     try {
+      let verifiedCustomer = null;
+      try {
+        const saved = sessionStorage.getItem('restaurant_verified_customer');
+        verifiedCustomer = saved ? JSON.parse(saved) : null;
+      } catch {
+        verifiedCustomer = null;
+      }
+
       const payload = {
         table_number: tableNumber,
+        customer_name: verifiedCustomer?.name || '',
+        customer_email: verifiedCustomer?.email || '',
         items: items.map(({ menuItem, quantity, note }) => ({
           menu_item_id: menuItem.id,
           quantity,

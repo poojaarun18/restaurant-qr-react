@@ -123,3 +123,48 @@ export async function sendBookingOtpEmail({ email, customerName, tableNumber, ot
     html,
   });
 }
+
+/**
+ * Sends a 6-digit OTP to the customer's email for QR scan registration.
+ * Never sends to the kitchen email.
+ */
+export async function sendCustomerRegistrationOtpEmail({ email, customerName, tableNumber, otp }) {
+  const transporter = createTransporter();
+  if (!transporter) {
+    throw new Error('Email service (SMTP) is not configured.');
+  }
+
+  const fromEmail = (process.env.SMTP_USER || process.env.SITE_EMAIL || '').trim();
+  const subject = `Your Menu Verification OTP - Table ${tableNumber} (Saffron & Ember)`;
+  const text = [
+    `Hello ${customerName || 'Guest'},`,
+    ``,
+    `Your 6-digit OTP to access the menu for Table ${tableNumber} at Saffron & Ember is: ${otp}`,
+    ``,
+    `This OTP is valid for 5 minutes. Do not share it with anyone.`,
+  ].join('\n');
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+      <div style="background: #7f1d1d; color: #ffffff; padding: 16px 20px;">
+        <h2 style="margin: 0; font-size: 18px;">Table ${tableNumber} Menu Verification</h2>
+      </div>
+      <div style="padding: 20px; background: #ffffff; color: #1f2937;">
+        <p style="margin-top: 0;">Hello ${customerName || 'Guest'},</p>
+        <p>Use the 6-digit OTP below to verify your email and open the menu for <strong>Table ${tableNumber}</strong>:</p>
+        <div style="margin: 18px 0; padding: 14px; background: #fef2f2; border: 1px dashed #991b1b; border-radius: 8px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #7f1d1d;">
+          ${otp}
+        </div>
+        <p style="font-size: 13px; color: #6b7280; margin-bottom: 0;">This OTP expires in 5 minutes.</p>
+      </div>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: `"Saffron & Ember" <${fromEmail}>`,
+    to: email,
+    subject,
+    text,
+    html,
+  });
+}

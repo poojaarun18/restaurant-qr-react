@@ -112,6 +112,7 @@ export async function sendKitchenOrderEmail({
   orderId,
   tableNumber,
   customerName = '',
+  customerEmail = '',
   orderDate,
   orderTime,
   items = [],
@@ -149,6 +150,7 @@ export async function sendKitchenOrderEmail({
       `Order ID: ORD-${orderId}`,
       `Table Number: TABLE ${tableNumber}`,
       ...(customerName ? [`Customer Name: ${customerName}`] : []),
+      ...(customerEmail ? [`Customer Email: ${customerEmail}`] : []),
       `Order Date: ${orderDate}`,
       `Order Time: ${orderTime}`,
       ``,
@@ -189,6 +191,11 @@ export async function sendKitchenOrderEmail({
           ${
             customerName
               ? `<tr><td style="padding: 6px 0; font-weight: bold;">Customer Name:</td><td style="padding: 6px 0;">${escapeHtml(customerName)}</td></tr>`
+              : ''
+          }
+          ${
+            customerEmail
+              ? `<tr><td style="padding: 6px 0; font-weight: bold;">Customer Email:</td><td style="padding: 6px 0;">${escapeHtml(customerEmail)}</td></tr>`
               : ''
           }
           <tr><td style="padding: 6px 0; font-weight: bold;">Order Date &amp; Time:</td><td style="padding: 6px 0;">${escapeHtml(orderDate)}, ${escapeHtml(orderTime)}</td></tr>

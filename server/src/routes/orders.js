@@ -104,11 +104,14 @@ router.post('/', requireTableSession, async (req, res, next) => {
     });
     const customerName =
       typeof req.body?.customer_name === 'string' ? req.body.customer_name.trim() : '';
+    const customerEmail =
+      typeof req.body?.customer_email === 'string' ? req.body.customer_email.trim() : '';
 
     void sendKitchenOrderEmail({
       orderId: createdOrder.id,
       tableNumber: createdOrder.table_number ?? tableNumber,
       customerName,
+      customerEmail,
       orderDate,
       orderTime,
       items: emailItems,

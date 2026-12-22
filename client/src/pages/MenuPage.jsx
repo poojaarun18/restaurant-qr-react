@@ -40,6 +40,82 @@ export function MenuPage() {
   const [vegOnly, setVegOnly] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  // QR Scan Customer Registration with Email OTP Verification
+  const [verifiedCustomer, setVerifiedCustomer] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('restaurant_verified_customer');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [regStep, setRegStep] = useState('form'); // 'form' | 'otp'
+  const [customerName, setCustomerName] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
+  const [regOtp, setRegOtp] = useState('');
+  const [regLoading, setRegLoading] = useState(false);
+  const [regError, setRegError] = useState('');
+  const [regMessage, setRegMessage] = useState('');
+  const [regCooldown, setRegCooldown] = useState(0);
+
+  useEffect(() => {
+    if (regCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setRegCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [regCooldown]);
+
+  const isCustomerVerified =
+    Boolean(verifiedCustomer?.email) &&
+    Number(verifiedCustomer?.table_number) === Number(tableNumber);
+
+  const handleSendRegistrationOtp = async (e) => {
+    if (e) e.preventDefault();
+    setRegError('');
+    setRegMessage('');
+    setRegLoading(true);
+    try {
+      const res = await apiFetch('/tables/register/request-otp', {
+        method: 'POST',
+        body: JSON.stringify({
+          table_number: tableNumber,
+          customer_name: customerName.trim(),
+          customer_email: customerEmail.trim(),
+        }),
+      });
+      setRegMessage(res.message || 'A 6-digit OTP has been sent to your email.');
+      setRegCooldown(res.resendCooldownSeconds || 30);
+      setRegStep('otp');
+    } catch (err) {
+      setRegError(err.message || 'Failed to send OTP.');
+    } finally {
+      setRegLoading(false);
+    }
+  };
+
+  const handleVerifyRegistrationOtp = async (e) => {
+    e.preventDefault();
+    setRegError('');
+    setRegLoading(true);
+    try {
+      const res = await apiFetch('/tables/register/verify-otp', {
+        method: 'POST',
+        body: JSON.stringify({
+          table_number: tableNumber,
+          customer_email: customerEmail.trim(),
+          otp: regOtp.trim(),
+        }),
+      });
+      sessionStorage.setItem('restaurant_verified_customer', JSON.stringify(res.customer));
+      setVerifiedCustomer(res.customer);
+    } catch (err) {
+      setRegError(err.message || 'Invalid or expired OTP.');
+    } finally {
+      setRegLoading(false);
+    }
+  };
+
   const loadMenu = useCallback(async () => {
     setMenuLoading(true);
     setMenuError(null);
@@ -129,6 +205,128 @@ export function MenuPage() {
                 Select a Table
               </Link>
             </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!isCustomerVerified) {
+    return (
+      <div className="min-h-screen text-zinc-100">
+        <Navbar tableNumber={tableNumber} subtitle={`Table ${tableNumber} • Guest Verification`} />
+        <main className="mx-auto max-w-md px-4 py-12 sm:py-16">
+          <div className="glass-panel p-6 sm:p-8 space-y-5">
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-red-900/25 bg-red-50 text-red-900">
+                <QrCode className="h-7 w-7" />
+              </div>
+              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-red-900">
+                Table {tableNumber} • QR Verified
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold text-stone-900">
+                Guest Registration
+              </h1>
+              <p className="mt-1.5 text-sm text-stone-600">
+                Enter your name and email to receive a 6-digit OTP before opening the menu.
+              </p>
+            </div>
+
+            {regError && (
+              <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                {regError}
+              </div>
+            )}
+
+            {regStep === 'form' && (
+              <form onSubmit={handleSendRegistrationOtp} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Customer Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter your name"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={regLoading}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red-900 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950 disabled:opacity-60"
+                >
+                  {regLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  Send OTP
+                </button>
+              </form>
+            )}
+
+            {regStep === 'otp' && (
+              <form onSubmit={handleVerifyRegistrationOtp} className="space-y-4">
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+                  {regMessage || 'A 6-digit OTP has been sent to your email.'}
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Enter 6-Digit OTP
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    required
+                    placeholder="123456"
+                    value={regOtp}
+                    onChange={(e) => setRegOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-center text-lg font-bold tracking-widest text-stone-900"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={regLoading || regOtp.length !== 6}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red-900 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-ember-500/20 hover:bg-red-950 disabled:opacity-60"
+                >
+                  {regLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  Verify OTP
+                </button>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    disabled={regLoading || regCooldown > 0}
+                    onClick={() => handleSendRegistrationOtp()}
+                    className="text-xs font-bold text-red-900 hover:underline disabled:opacity-50"
+                  >
+                    {regCooldown > 0 ? `Resend OTP (${regCooldown}s)` : 'Resend OTP'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRegStep('form');
+                      setRegError('');
+                    }}
+                    className="text-xs font-semibold text-stone-500 hover:text-stone-800"
+                  >
+                    Change Email
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </main>
       </div>
