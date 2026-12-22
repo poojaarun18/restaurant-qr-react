@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { dataStore } from '../dataStore.js';
 import { signTableToken, getJwtSecret } from '../middleware/auth.js';
 import { sendCustomerRegistrationOtpEmail } from '../utils/mailer.js';
@@ -140,14 +141,29 @@ router.post('/tables/register/request-otp', async (req, res, next) => {
       });
     }
 
+    const otpToken = jwt.sign(
+      {
+        email: customerEmail,
+        tableNumber,
+        name: customerName,
+        otpHash: hashCustomerOtp(customerEmail, tableNumber, otp),
+      },
+      getJwtSecret(),
+      { expiresIn: '5m' }
+    );
+
     return res.json({
       ok: true,
       message: 'A 6-digit OTP has been sent to your email.',
       expiresInSeconds: 300,
       resendCooldownSeconds: 30,
+      otpToken,
     });
   } catch (err) {
-    return next(err);
+    console.error('[CustomerOTP] Unexpected error in request-otp:', err?.message || err);
+    return res.status(500).json({
+      error: err?.message || 'Failed to process OTP request.',
+    });
   }
 });
 
