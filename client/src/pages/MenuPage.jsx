@@ -58,14 +58,16 @@ export function MenuPage() {
   const [regError, setRegError] = useState('');
   const [regMessage, setRegMessage] = useState('');
   const [regCooldown, setRegCooldown] = useState(0);
+  const [regExpirySeconds, setRegExpirySeconds] = useState(0);
 
   useEffect(() => {
-    if (regCooldown <= 0) return;
+    if (regCooldown <= 0 && regExpirySeconds <= 0) return;
     const timer = setInterval(() => {
       setRegCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+      setRegExpirySeconds((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, [regCooldown]);
+  }, [regCooldown, regExpirySeconds]);
 
   const isCustomerVerified =
     Boolean(verifiedCustomer?.email) &&
@@ -85,9 +87,10 @@ export function MenuPage() {
           customer_email: customerEmail.trim(),
         }),
       });
-      setRegMessage(res.message || 'A 6-digit OTP has been sent to your email.');
+      setRegMessage('OTP sent successfully. Please check your email.');
       setRegOtpToken(res.otpToken || '');
       setRegCooldown(res.resendCooldownSeconds || 30);
+      setRegExpirySeconds(res.expiresInSeconds || 300);
       setRegStep('otp');
     } catch (err) {
       setRegError(err.message || 'Failed to send OTP.');
@@ -282,8 +285,18 @@ export function MenuPage() {
 
             {regStep === 'otp' && (
               <form onSubmit={handleVerifyRegistrationOtp} className="space-y-4">
-                <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
-                  {regMessage || 'A 6-digit OTP has been sent to your email.'}
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 space-y-1">
+                  <p>{regMessage || 'OTP sent successfully. Please check your email.'}</p>
+                  {regExpirySeconds > 0 ? (
+                    <p className="text-xs text-emerald-700">
+                      Expires in {Math.floor(regExpirySeconds / 60)}:
+                      {String(regExpirySeconds % 60).padStart(2, '0')}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-red-700">
+                      OTP expired. Please click Resend OTP.
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
