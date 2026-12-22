@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { dataStore } from '../dataStore.js';
 import { requireRole, requireTableSession } from '../middleware/auth.js';
 import { broadcastKitchenEvent, broadcastOrderUpdate, subscribeOrderStream } from '../sse.js';
-import { sendKitchenBookingEmail } from '../utils/kitchenMailer.js';
+import { sendKitchenOrderEmail } from '../utils/kitchenMailer.js';
 
 const router = Router();
 const VALID_STATUSES = ['New', 'Preparing', 'Ready', 'Served'];
@@ -48,6 +48,7 @@ router.post('/', requireTableSession, async (req, res, next) => {
     }
 
     const normalizedItems = [];
+    const emailItems = [];
     let serverTotal = 0;
 
     for (const rawItem of items) {
@@ -74,6 +75,12 @@ router.post('/', requireTableSession, async (req, res, next) => {
 
       serverTotal += menuItem.price * quantity;
       normalizedItems.push({ menuItemId, quantity, note });
+      emailItems.push({
+        name: menuItem.name,
+        quantity,
+        price: menuItem.price,
+        note,
+      });
     }
 
     serverTotal = Math.round(serverTotal * 100) / 100;
@@ -81,37 +88,31 @@ router.post('/', requireTableSession, async (req, res, next) => {
 
     broadcastKitchenEvent('order_created', createdOrder);
 
-    // Send kitchen email notification after saving (non-blocking, never fails or deletes the order)
+    // Send kitchen food order email after saving (non-blocking, never fails or deletes the order)
     const createdAt = createdOrder?.created_at ? new Date(createdOrder.created_at) : new Date();
-    const bookingDate = createdAt.toLocaleDateString('en-IN', {
+    const orderDate = createdAt.toLocaleDateString('en-IN', {
       timeZone: 'Asia/Kolkata',
       day: '2-digit',
       month: 'short',
       year: 'numeric',
     });
-    const bookingTime = createdAt.toLocaleTimeString('en-IN', {
+    const orderTime = createdAt.toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
     });
     const customerName =
-      typeof req.body?.customer_name === 'string' && req.body.customer_name.trim()
-        ? req.body.customer_name.trim()
-        : 'Walk-in Guest';
-    const guests =
-      req.body?.guests !== undefined && req.body?.guests !== null && req.body?.guests !== ''
-        ? req.body.guests
-        : 'Not specified';
+      typeof req.body?.customer_name === 'string' ? req.body.customer_name.trim() : '';
 
-    void sendKitchenBookingEmail({
+    void sendKitchenOrderEmail({
+      orderId: createdOrder.id,
       tableNumber: createdOrder.table_number ?? tableNumber,
-      bookingId: createdOrder.id,
       customerName,
-      bookingDate,
-      bookingTime,
-      guests,
-      status: createdOrder.status ?? 'New',
+      orderDate,
+      orderTime,
+      items: emailItems,
+      total: createdOrder.total ?? serverTotal,
     });
 
     return res.status(201).json({ order: createdOrder });
