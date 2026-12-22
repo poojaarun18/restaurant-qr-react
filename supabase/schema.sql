@@ -62,6 +62,19 @@ CREATE TABLE IF NOT EXISTS public.event_contracts (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 7. Table Bookings (QR Table Booking + Kitchen Email Notification)
+CREATE TABLE IF NOT EXISTS public.table_bookings (
+  id BIGSERIAL PRIMARY KEY,
+  booking_code TEXT NOT NULL UNIQUE,
+  table_number INTEGER NOT NULL REFERENCES public.tables(table_number) ON DELETE CASCADE,
+  customer_name TEXT NOT NULL,
+  booking_date TEXT NOT NULL,
+  booking_time TEXT NOT NULL,
+  guests INTEGER NOT NULL CHECK (guests > 0),
+  status TEXT NOT NULL DEFAULT 'Confirmed' CHECK (status IN ('Pending', 'Confirmed', 'Rejected')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Useful indexes
 CREATE INDEX IF NOT EXISTS idx_menu_items_category ON public.menu_items(category_id);
 CREATE INDEX IF NOT EXISTS idx_orders_table_status ON public.orders(table_number, status);

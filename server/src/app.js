@@ -14,6 +14,7 @@ import ordersRoutes from './routes/orders.js';
 import kitchenRoutes from './routes/kitchen.js';
 import adminRoutes from './routes/admin.js';
 import contractsRoutes from './routes/contracts.js';
+import bookingsRoutes from './routes/bookings.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +41,7 @@ app.use('/api/orders', orderLimiter, ordersRoutes);
 app.use('/api/kitchen', kitchenRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/contracts', contractsRoutes);
+app.use('/api/bookings', orderLimiter, bookingsRoutes);
 
 app.use('/api/*', (_req, res) => {
   res.status(404).json({ error: 'API route not found' });

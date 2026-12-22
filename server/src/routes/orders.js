@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { dataStore } from '../dataStore.js';
 import { requireRole, requireTableSession } from '../middleware/auth.js';
 import { broadcastKitchenEvent, broadcastOrderUpdate, subscribeOrderStream } from '../sse.js';
+import { sendKitchenBookingEmail } from '../utils/kitchenMailer.js';
 
 const router = Router();
 const VALID_STATUSES = ['New', 'Preparing', 'Ready', 'Served'];
@@ -79,6 +80,40 @@ router.post('/', requireTableSession, async (req, res, next) => {
     const createdOrder = await dataStore.createOrder(tableNumber, serverTotal, normalizedItems);
 
     broadcastKitchenEvent('order_created', createdOrder);
+
+    // Send kitchen email notification after saving (non-blocking, never fails or deletes the order)
+    const createdAt = createdOrder?.created_at ? new Date(createdOrder.created_at) : new Date();
+    const bookingDate = createdAt.toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+    const bookingTime = createdAt.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+    const customerName =
+      typeof req.body?.customer_name === 'string' && req.body.customer_name.trim()
+        ? req.body.customer_name.trim()
+        : 'Walk-in Guest';
+    const guests =
+      req.body?.guests !== undefined && req.body?.guests !== null && req.body?.guests !== ''
+        ? req.body.guests
+        : 'Not specified';
+
+    void sendKitchenBookingEmail({
+      tableNumber: createdOrder.table_number ?? tableNumber,
+      bookingId: createdOrder.id,
+      customerName,
+      bookingDate,
+      bookingTime,
+      guests,
+      status: createdOrder.status ?? 'New',
+    });
+
     return res.status(201).json({ order: createdOrder });
   } catch (err) {
     return next(err);
