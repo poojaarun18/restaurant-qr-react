@@ -125,12 +125,20 @@ router.post('/tables/register/request-otp', async (req, res, next) => {
       tableNumber,
     });
 
-    await sendCustomerRegistrationOtpEmail({
-      email: customerEmail,
-      customerName,
-      tableNumber,
-      otp,
-    });
+    try {
+      await sendCustomerRegistrationOtpEmail({
+        email: customerEmail,
+        customerName,
+        tableNumber,
+        otp,
+      });
+    } catch (mailErr) {
+      customerOtpSessions.delete(sessionKey);
+      console.error('[CustomerOTP] Failed to send OTP email:', mailErr?.message || mailErr);
+      return res.status(502).json({
+        error: mailErr?.message || 'Failed to send OTP email. Check SMTP configuration.',
+      });
+    }
 
     return res.json({
       ok: true,
