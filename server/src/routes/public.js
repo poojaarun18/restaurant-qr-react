@@ -174,13 +174,36 @@ router.post('/tables/register/verify-otp', (req, res) => {
       ? req.body.customer_email.trim().toLowerCase()
       : '';
   const otp = typeof req.body?.otp === 'string' ? req.body.otp.trim() : '';
+  const otpToken = typeof req.body?.otpToken === 'string' ? req.body.otpToken.trim() : '';
 
   if (!Number.isInteger(tableNumber) || tableNumber <= 0 || !customerEmail || !/^\d{6}$/.test(otp)) {
     return res.status(400).json({ error: 'Valid table number, email, and 6-digit OTP are required.' });
   }
 
   const sessionKey = `${customerEmail}:${tableNumber}`;
-  const session = customerOtpSessions.get(sessionKey);
+  let session = customerOtpSessions.get(sessionKey);
+
+  if (!session && otpToken) {
+    try {
+      const payload = jwt.verify(otpToken, getJwtSecret());
+      if (
+        payload?.email === customerEmail &&
+        Number(payload?.tableNumber) === tableNumber &&
+        typeof payload?.otpHash === 'string'
+      ) {
+        session = {
+          otpHash: payload.otpHash,
+          expiresAt: (payload.exp || 0) * 1000,
+          attempts: 0,
+          customerName: payload.name || 'Guest',
+          customerEmail,
+          tableNumber,
+        };
+      }
+    } catch {
+      return res.status(400).json({ error: 'OTP has expired or is invalid. Please request a new OTP.' });
+    }
+  }
 
   if (!session) {
     return res.status(400).json({ error: 'No active OTP found. Please request a new OTP.' });

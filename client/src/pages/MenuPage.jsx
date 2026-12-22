@@ -53,6 +53,7 @@ export function MenuPage() {
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [regOtp, setRegOtp] = useState('');
+  const [regOtpToken, setRegOtpToken] = useState('');
   const [regLoading, setRegLoading] = useState(false);
   const [regError, setRegError] = useState('');
   const [regMessage, setRegMessage] = useState('');
@@ -85,6 +86,7 @@ export function MenuPage() {
         }),
       });
       setRegMessage(res.message || 'A 6-digit OTP has been sent to your email.');
+      setRegOtpToken(res.otpToken || '');
       setRegCooldown(res.resendCooldownSeconds || 30);
       setRegStep('otp');
     } catch (err) {
@@ -105,6 +107,7 @@ export function MenuPage() {
           table_number: tableNumber,
           customer_email: customerEmail.trim(),
           otp: regOtp.trim(),
+          otpToken: regOtpToken,
         }),
       });
       sessionStorage.setItem('restaurant_verified_customer', JSON.stringify(res.customer));
