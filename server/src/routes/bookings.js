@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { supabase, isSupabaseConfigured } from '../supabase.js';
+import { getSupabaseClient, isSupabaseConfigured } from '../supabase.js';
 import { sendKitchenBookingNotification } from '../utils/mailer.js';
 
 const router = Router();
@@ -37,6 +37,7 @@ router.post('/', async (req, res, next) => {
     let savedBooking = null;
 
     if (isSupabaseConfigured()) {
+      const supabase = getSupabaseClient();
       const { data, error } = await supabase
         .from('table_bookings')
         .insert({
