@@ -27,6 +27,78 @@ export function TablesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Table Booking + Email OTP Verification state
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [bookingStep, setBookingStep] = useState('form'); // 'form' | 'otp' | 'confirmed'
+  const [bookingForm, setBookingForm] = useState({
+    table_number: savedTable || 1,
+    customer_name: '',
+    customer_email: '',
+    booking_date: new Date().toISOString().split('T')[0],
+    booking_time: '19:30',
+    guests: 2,
+  });
+  const [otpCode, setOtpCode] = useState('');
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [otpError, setOtpError] = useState('');
+  const [otpMessage, setOtpMessage] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
+  const handleRequestOtp = async (e) => {
+    if (e) e.preventDefault();
+    setOtpError('');
+    setOtpMessage('');
+    setOtpLoading(true);
+    try {
+      const res = await apiFetch('/bookings/request-otp', {
+        method: 'POST',
+        body: JSON.stringify({
+          ...bookingForm,
+          table_number: Number(bookingForm.table_number),
+          guests: Number(bookingForm.guests),
+        }),
+      });
+      setOtpMessage(res.message || 'A 6-digit OTP has been sent to your email.');
+      setResendCooldown(res.resendCooldownSeconds || 30);
+      setBookingStep('otp');
+    } catch (err) {
+      setOtpError(err.message || 'Failed to send OTP.');
+    } finally {
+      setOtpLoading(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setOtpError('');
+    setOtpLoading(true);
+    try {
+      const res = await apiFetch('/bookings/verify-otp', {
+        method: 'POST',
+        body: JSON.stringify({
+          customer_email: bookingForm.customer_email,
+          otp: otpCode.trim(),
+        }),
+      });
+      setConfirmedBooking(res.booking);
+      setBookingStep('confirmed');
+      setOtpCode('');
+    } catch (err) {
+      setOtpError(err.message || 'Invalid or expired OTP.');
+    } finally {
+      setOtpLoading(false);
+    }
+  };
+
   const loadData = useCallback(async () => {
     try {
       const [tablesRes, contractsRes] = await Promise.all([
@@ -72,16 +144,236 @@ export function TablesPage() {
             </p>
           </div>
 
-          {savedTable && (
-            <Link
-              to={`/menu?table=${savedTable}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-red-950"
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setShowBookingForm((prev) => !prev);
+                setOtpError('');
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border border-red-900/30 bg-white px-4 py-2.5 text-sm font-bold text-red-900 shadow-sm hover:bg-red-50"
             >
-              Open Table {savedTable} Menu
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
+              <Calendar className="h-4 w-4" />
+              {showBookingForm ? 'Close Booking' : 'Book a Table'}
+            </button>
+            {savedTable && (
+              <Link
+                to={`/menu?table=${savedTable}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-ember-500/25 hover:bg-red-950"
+              >
+                Open Table {savedTable} Menu
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
         </div>
+
+        {showBookingForm && (
+          <section className="glass-panel p-6 sm:p-8 space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-extrabold text-stone-900">
+                  Reserve a Table (Email OTP Verification)
+                </h2>
+                <p className="text-xs text-stone-600 mt-0.5">
+                  Verify your email with a 6-digit OTP to confirm your table reservation.
+                </p>
+              </div>
+              {bookingStep === 'confirmed' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBookingStep('form');
+                    setConfirmedBooking(null);
+                    setOtpMessage('');
+                    setOtpError('');
+                  }}
+                  className="text-xs font-bold text-red-900 hover:underline"
+                >
+                  New Booking
+                </button>
+              )}
+            </div>
+
+            {otpError && (
+              <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                {otpError}
+              </div>
+            )}
+
+            {bookingStep === 'form' && (
+              <form onSubmit={handleRequestOtp} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Table Number
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={bookingForm.table_number}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, table_number: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Customer Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    value={bookingForm.customer_name}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, customer_name: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={bookingForm.customer_email}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, customer_email: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Booking Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={bookingForm.booking_date}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, booking_date: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Booking Time
+                  </label>
+                  <input
+                    type="time"
+                    required
+                    value={bookingForm.booking_time}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, booking_time: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Number of Guests
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="20"
+                    required
+                    value={bookingForm.guests}
+                    onChange={(e) =>
+                      setBookingForm((prev) => ({ ...prev, guests: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+                  />
+                </div>
+                <div className="sm:col-span-2 lg:col-span-3 flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={otpLoading}
+                    className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-6 py-2.5 text-sm font-bold text-white hover:bg-red-950 disabled:opacity-60"
+                  >
+                    {otpLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    Send 6-Digit OTP
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {bookingStep === 'otp' && (
+              <form onSubmit={handleVerifyOtp} className="space-y-4 max-w-md">
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+                  {otpMessage || 'A 6-digit OTP has been sent to your email.'}
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                    Enter 6-Digit OTP
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    required
+                    placeholder="123456"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-lg font-bold tracking-widest text-stone-900"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={otpLoading || otpCode.length !== 6}
+                    className="inline-flex items-center gap-2 rounded-xl bg-red-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-950 disabled:opacity-60"
+                  >
+                    {otpLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    Verify OTP
+                  </button>
+                  <button
+                    type="button"
+                    disabled={otpLoading || resendCooldown > 0}
+                    onClick={() => handleRequestOtp()}
+                    className="rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-50"
+                  >
+                    {resendCooldown > 0 ? `Resend OTP (${resendCooldown}s)` : 'Resend OTP'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBookingStep('form');
+                      setOtpError('');
+                    }}
+                    className="text-xs font-semibold text-stone-500 hover:text-stone-800"
+                  >
+                    Edit Details
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {bookingStep === 'confirmed' && confirmedBooking && (
+              <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-stone-900 space-y-2">
+                <div className="flex items-center gap-2 text-emerald-800 font-extrabold text-base">
+                  <CheckCircle2 className="h-5 w-5" />
+                  Table Booking Confirmed!
+                </div>
+                <div className="grid gap-2 text-sm sm:grid-cols-2 pt-2">
+                  <p><strong>Booking ID:</strong> {confirmedBooking.booking_code || confirmedBooking.id}</p>
+                  <p><strong>Table Number:</strong> Table {confirmedBooking.table_number}</p>
+                  <p><strong>Booking Date:</strong> {confirmedBooking.booking_date}</p>
+                  <p><strong>Booking Time:</strong> {confirmedBooking.booking_time}</p>
+                  <p><strong>Number of Guests:</strong> {confirmedBooking.guests}</p>
+                  <p><strong>Status:</strong> {confirmedBooking.status}</p>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* 4 Clear Tabs: Choose Table | Available Tables | Orders Tables | Order Contracts */}
         <div className="flex flex-wrap gap-2">
